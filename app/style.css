@@ -43,19 +43,62 @@
   .btn.outline { @apply border-ink bg-white text-ink; }
   .link { @apply p-2.5 font-bold hover:text-brand; }
 
-  .hero { @apply grid grid-cols-1 items-center bg-white min-[821px]:grid-cols-[minmax(0,44fr)_minmax(0,56fr)]; }
-  .hero-copy { @apply px-4 pt-7 pb-6 text-center min-[821px]:p-[clamp(24px,3.2vw,56px)] min-[821px]:text-start; }
-  .hero h1 { @apply text-[clamp(36px,4.65vw,84px)] leading-[1.12]; }
-  .hero h1 em { @apply text-[1.15em]; }
-  .hero p { @apply mt-[18px] mb-[26px] text-[clamp(17px,1.7vw,27px)]; }
-  .hero-scene {
-    @apply relative aspect-[1016/686] overflow-hidden min-[821px]:[mask-image:linear-gradient(to_right,#000_91%,transparent)];
+  .hero-stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(32rem, 49vw, 48rem);
+    background-color: #edf5fa;
   }
-  /* Frame the wash scene inside the supplied desktop mockup. */
-  .hero-scene img { @apply absolute top-0 left-0 h-auto w-[164.57%] max-w-none -translate-y-[13.82%]; }
-  .hero-actions { @apply flex flex-wrap items-center justify-center gap-3 min-[821px]:justify-start; }
-  .hero-book, .hero-contact { @apply inline-flex items-center gap-2 min-[821px]:gap-3; }
-  .hero-book { @apply px-4 min-[821px]:px-6; }
+  .hero-background, .hero-stage::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-background { object-fit: cover; object-position: center; }
+  .hero-stage::after {
+    content: "";
+    background: radial-gradient(ellipse at center, #fff 0%, #fff9 32%, transparent 68%);
+    pointer-events: none;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 52rem;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 5.3vw, 5rem); line-height: 1.12; }
+  .hero h1 em { font-size: 1.1em; }
+  .hero p { margin: 1rem 0 1.5rem; font-size: clamp(1.05rem, 1.9vw, 1.55rem); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .hero-book, .hero-packages, .hero .hero-contact { padding-inline: clamp(1.1rem, 3vw, 2.5rem); }
+  .hero-packages, .hero .hero-contact { border: 1px solid var(--color-brand); background: #ffffffe6; color: var(--color-brand); }
+  .hero .hero-contact { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px; }
+
+  @media (min-width: 48rem) and (max-width: 60rem) {
+    .hero-background { object-position: right center; }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-stage {
+      align-items: start;
+      min-height: clamp(28rem, 125vw, 33rem);
+    }
+    .hero-copy { padding-top: 2rem; }
+    .hero h1 { font-size: clamp(1.95rem, 8.5vw, 2.5rem); }
+    .hero-background {
+      inset-block-start: 22%;
+      height: 78%;
+      object-position: right center;
+    }
+    .hero-stage::after {
+      background: linear-gradient(180deg, #fff 20%, #fffffff0 42%, transparent 58%);
+    }
+  }
+
   .hero-highlights {
     @apply col-span-full grid grid-cols-3 bg-linear-to-r from-[#deefff] via-[#f6faff] to-[#deefff] px-[max(3vw,8px)] py-[clamp(12px,2vw,30px)] text-center text-[clamp(12px,1.6vw,25px)] font-bold;
   }

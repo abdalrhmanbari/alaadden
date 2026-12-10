@@ -49,28 +49,29 @@ export function Header() {
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero-copy">
-        <h1>
-          غسيل سيارتك…
-          <br />
-          <em>وين ما كنت</em>
-        </h1>
-        <p>نوصلك وين ما تكون، ونرجع لسيارتك لمعتها.</p>
-        <div className="hero-actions">
-          <a className="btn hero-book" href="#booking">
-            احجز الآن <span aria-hidden="true">←</span>
-          </a>
-          <WhatsAppLink fallback={<a className="link" href="#packages">شوف الباقات</a>} />
-        </div>
-      </div>
-      <div className="hero-scene">
+      <div className="hero-stage">
         <img
-          src="/img/hero-reference.webp"
-          alt="عامل يغسل سيارة أمام فان علاء الدين للغسيل المتنقل"
-          width={1672}
-          height={941}
+          className="hero-background"
+          src="/img/hero-bright.webp"
+          alt=""
           fetchPriority="high"
         />
+        <div className="hero-copy">
+          <h1>
+            غسيل سيارتك…
+            <br />
+            <em>وين ما كنت</em>
+          </h1>
+          <p>منوصل لعندك ومنرجّع لسيارتك لمعتها.</p>
+          <div className="hero-actions">
+            <a className="btn hero-book" href="#booking">
+              احجز الآن
+            </a>
+            <WhatsAppLink
+              fallback={<a className="btn hero-packages" href="#packages">شوف الباقات</a>}
+            />
+          </div>
+        </div>
       </div>
       <ul className="hero-highlights" aria-label="مزايا الخدمة">
         <li>خدمة متنقلة</li>
