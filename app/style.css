@@ -32,9 +32,9 @@
     @apply flex items-center justify-between border-b border-line px-[max(5vw,16px)] py-2.5;
   }
   .site-header {
-    @apply sticky top-0 z-30 bg-white transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none;
+    @apply sticky top-0 z-30 bg-[#f5faff] transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none;
   }
-  .site-header.is-scrolled { @apply bg-white/90 shadow-md backdrop-blur-md; }
+  .site-header.is-scrolled { @apply bg-[#f5faff]/90 shadow-md backdrop-blur-md; }
   .site-header nav { @apply hidden items-center gap-6 font-bold min-[721px]:flex; }
   .logo { @apply block w-[115px]; }
   .btn {
