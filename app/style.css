@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #09264d;
+  --color-brand: #0869ce;
+  --color-ice: #eaf5ff;
+  --color-line: #c9deef;
+  --font-sans: Tajawal, Tahoma, Arial, sans-serif;
+  --animate-review-shift: review-shift 280ms ease-out;
+
+  @keyframes review-shift {
+    from { opacity: 0.6; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@layer base {
+  html { @apply scroll-smooth scroll-pt-[calc(var(--navbar-height,82px)+1rem)] motion-reduce:scroll-auto; }
+  body { @apply font-sans leading-relaxed text-ink; }
+  a, summary, input, button, select {
+    @apply focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber-500;
+  }
+  h1, h2 { @apply font-extrabold; }
+  h2 { @apply mb-6 text-center text-[clamp(26px,3vw,42px)]; }
+  h3 { @apply text-lg font-bold; }
+  em { @apply text-brand not-italic; }
+  button { @apply cursor-pointer disabled:cursor-default; }
+}
+
+@layer components {
+  .site-header, .end {
+    @apply flex items-center justify-between border-b border-line px-[max(5vw,16px)] py-2.5;
+  }
+  .site-header {
+    @apply sticky top-0 z-30 bg-white transition-[background-color,box-shadow] duration-200 motion-reduce:transition-none;
+  }
+  .site-header.is-scrolled { @apply bg-white/90 shadow-md backdrop-blur-md; }
+  .site-header nav { @apply hidden items-center gap-6 font-bold min-[721px]:flex; }
+  .logo { @apply block w-[115px]; }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-brand bg-brand px-6 py-2.5 font-bold text-white hover:brightness-90 disabled:opacity-60;
+  }
+  .btn.outline { @apply border-ink bg-white text-ink; }
+  .link { @apply p-2.5 font-bold hover:text-brand; }
+
+  .hero { @apply grid grid-cols-1 items-center bg-white min-[821px]:grid-cols-[minmax(0,44fr)_minmax(0,56fr)]; }
+  .hero-copy { @apply px-4 pt-7 pb-6 text-center min-[821px]:p-[clamp(24px,3.2vw,56px)] min-[821px]:text-start; }
+  .hero h1 { @apply text-[clamp(36px,4.65vw,84px)] leading-[1.12]; }
+  .hero h1 em { @apply text-[1.15em]; }
+  .hero p { @apply mt-[18px] mb-[26px] text-[clamp(17px,1.7vw,27px)]; }
+  .hero-scene {
+    @apply relative aspect-[1016/686] overflow-hidden min-[821px]:[mask-image:linear-gradient(to_right,#000_91%,transparent)];
+  }
+  /* Frame the wash scene inside the supplied desktop mockup. */
+  .hero-scene img { @apply absolute top-0 left-0 h-auto w-[164.57%] max-w-none -translate-y-[13.82%]; }
+  .hero-actions { @apply flex flex-wrap items-center justify-center gap-3 min-[821px]:justify-start; }
+  .hero-book, .hero-contact { @apply inline-flex items-center gap-2 min-[821px]:gap-3; }
+  .hero-book { @apply px-4 min-[821px]:px-6; }
+  .hero-highlights {
+    @apply col-span-full grid grid-cols-3 bg-linear-to-r from-[#deefff] via-[#f6faff] to-[#deefff] px-[max(3vw,8px)] py-[clamp(12px,2vw,30px)] text-center text-[clamp(12px,1.6vw,25px)] font-bold;
+  }
+  .hero-highlights li { @apply grid place-items-center px-1; }
+  .hero-highlights li + li { @apply border-s border-[#a7bfd8]; }
+
+  .wrap { @apply mx-auto max-w-[1260px] px-[18px] min-[721px]:px-[5%]; }
+  .wrap section { @apply my-14 min-[721px]:my-20; }
+  .benefits { @apply flex flex-col gap-3 min-[721px]:flex-row min-[721px]:gap-6; }
+  .benefits > div { @apply flex-1 border-s-3 border-line p-3; }
+  .benefits p { @apply mt-2; }
+
+  .card { @apply relative flex flex-col rounded-[20px] border border-line shadow-[0_6px_22px_#143b6510]; }
+  .card.featured { @apply border-2 border-brand; }
+  .card small { @apply absolute left-1/2 -translate-x-1/2 -translate-y-[55%] rounded-full bg-brand px-4 py-1.5 whitespace-nowrap text-white; }
+  .card img { @apply aspect-[1.8] w-full rounded-t-[18px] object-cover; }
+  .inside { @apply flex flex-1 flex-col p-4 min-[721px]:p-5; }
+  .inside h3, .price { @apply text-center; }
+  .price { @apply my-2; }
+  .price strong { @apply text-[32px] text-brand; }
+  .price del { @apply text-slate-500; }
+  .inside ul { @apply my-2; }
+  .inside li { @apply my-1.5 before:me-2 before:text-brand before:content-['✓']; }
+  .inside summary { @apply cursor-pointer text-brand; }
+  .inside details { @apply mb-5; }
+  .inside .btn { @apply mt-auto rounded-[10px]; }
+  .package-example { @apply text-center text-[13px] text-[#536981]; }
+
+  .compare { @apply relative h-[clamp(150px,22vw,280px)] overflow-hidden rounded-[18px] bg-slate-800 focus-within:outline-3 focus-within:outline-brand; }
+  .compare img { @apply absolute inset-0 size-full object-cover; }
+  .compare b { @apply absolute top-3 left-3.5 rounded-full bg-ink px-[18px] py-1 text-white; }
+  .compare b + b { @apply right-3.5 left-auto; }
+  .handle { @apply absolute inset-y-0 flex items-center border-l-3 border-white text-[26px] text-white text-shadow-md; }
+  .compare input { @apply absolute inset-0 size-full cursor-ew-resize opacity-0; }
+
+  .carousel {
+    --carousel-gap: 12px;
+    --carousel-width: calc(100% - 32px);
+    @apply min-w-0;
+  }
+  @media (min-width: 601px) {
+    .carousel {
+      --carousel-gap: 18px;
+      --carousel-width: calc((100% - var(--carousel-gap)) / 2);
+    }
+  }
+  @media (min-width: 951px) {
+    .carousel--packages { --carousel-width: calc((100% - var(--carousel-gap) * 2) / 3); }
+  }
+  .carousel-track {
+    @apply flex min-w-0 snap-x snap-mandatory gap-(--carousel-gap) overflow-x-auto scroll-smooth pt-[18px] pb-3 motion-reduce:scroll-auto [scrollbar-width:none];
+  }
+  .carousel-item { @apply flex min-w-0 flex-[0_0_var(--carousel-width)] snap-start *:w-full; }
+  .carousel-controls, .carousel-dots { @apply flex items-center justify-center; }
+  .carousel-controls { @apply mt-2 gap-2; }
+  .carousel-controls button { @apply grid min-h-9 min-w-9 place-items-center rounded-full border border-line bg-white disabled:opacity-40; }
+  .carousel-dots button { @apply min-w-[27px] border-0; }
+  .carousel-dots span { @apply size-2 rounded-full bg-[#9db8d2]; }
+  .carousel-dots [aria-current] span { @apply bg-brand; }
+
+  .review-card {
+    @apply relative isolate flex min-h-[230px] flex-col justify-end gap-1 overflow-hidden rounded-[18px] border border-line bg-ink p-[clamp(16px,2vw,28px)] leading-[1.7] text-white;
+    @apply before:absolute before:inset-0 before:-z-10 before:bg-linear-to-b before:from-[#06152818] before:via-[#061528bd] before:to-[#061528f2] before:content-[''];
+  }
+  .review-photo { @apply absolute inset-0 -z-20 size-full object-cover; }
+  .review-card p { @apply text-[clamp(15px,1.18vw,17px)] font-bold; }
+  .review-card footer { @apply text-xs text-[#e0edf9]; }
+
+  #booking { @apply rounded-[22px] border border-line bg-white p-[clamp(16px,4vw,48px)] shadow-[0_12px_38px_#123e6a14]; }
+  #booking .fields, #booking .summary { @apply grid grid-cols-1 gap-[clamp(10px,2.5vw,32px)] sm:grid-cols-2; }
+  #booking label, .appointment > span { @apply block text-[clamp(14px,1.65vw,20px)] font-extrabold; }
+  #booking input, #booking select {
+    @apply mt-1.5 min-h-[52px] w-full min-w-0 rounded-[9px] border border-[#a9bed3] bg-white p-2.5 text-base font-normal text-ink placeholder:text-right placeholder:text-[#536981] focus:outline-2 focus:outline-offset-1 focus:outline-brand;
+  }
+  .progress { @apply relative mb-8 grid grid-cols-3 gap-1; }
+  .progress::before { @apply absolute inset-x-[16.66%] top-5 border-t-2 border-line content-['']; }
+  .progress li { @apply relative text-center text-[#425b75]; }
+  .progress span { @apply mx-auto mb-1.5 grid size-[42px] place-items-center rounded-full border-2 border-line bg-[#f5f9fe]; }
+  .progress strong { @apply text-[clamp(12px,1.65vw,18px)]; }
+  .progress [aria-current] { @apply text-brand; }
+  .progress [aria-current] span { @apply border-brand bg-brand text-white; }
+  .summary div, .receipt { @apply rounded-xl bg-[#f4f9fe] p-[15px]; }
+  .summary dt { @apply text-[13px] text-[#506983]; }
+  .summary dd { @apply my-1.5 font-bold wrap-anywhere; }
+  .receipt { @apply bg-ice text-center; }
+  .receipt p { @apply m-3; }
+  .bookingFoot { @apply mt-5 flex flex-wrap items-center gap-2.5; }
+  .bookingFoot .btn { @apply rounded-[10px]; }
+  .car-search { @apply block; }
+  .appointment-inputs { @apply flex flex-wrap gap-1.5; }
+  #booking .appointment-inputs input { @apply w-auto flex-[1_1_125px]; }
+
+  .end { @apply justify-center gap-[30px] bg-[#f5faff]; }
+  .end img { @apply mix-blend-multiply; }
+  .whatsapp-floating {
+    @apply fixed right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] z-20 grid size-[52px] place-items-center rounded-full bg-[#167447] text-white shadow-[0_4px_16px_#0f432f38] hover:bg-[#125f3b];
+  }
+}
