@@ -1,3 +1,4 @@
+import Button from "./ui/Button";
 
 export default function PackageCard({ plan, onSelect }) {
   const image = `/img/${plan.image || plan.id}.webp`;
@@ -76,17 +77,15 @@ export default function PackageCard({ plan, onSelect }) {
         </details>
 
         {!plan.example && (
-          <a
-            className={`mt-auto inline-flex min-h-11 items-center justify-center rounded-[10px] border px-6 py-2.5 font-bold transition-all duration-200 hover:brightness-90 ${
-              isPopular
-                ? "border-brand bg-brand text-white"
-                : "border-[#17365b] bg-white text-[#17365b] hover:border-brand hover:bg-brand hover:text-white"
-            }`}
+          <Button
+            variant={plan.isPopular ? "primary" : "outline"}
+            shape="rounded"
+            className="mt-auto"
             href="#booking"
             onClick={() => onSelect(plan.id)}
           >
             حجز الخدمة
-          </a>
+          </Button>
         )}
       </div>
     </article>

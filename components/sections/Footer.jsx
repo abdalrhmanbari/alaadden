@@ -1,3 +1,4 @@
+import Button from "../ui/Button";
 
 import WhatsAppLink from "../WhatsAppLink";
 
@@ -52,22 +53,22 @@ export default function Footer() {
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <a
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#086BCB] bg-[#086BCB] px-6 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0759A8] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#086BCB]"
+            <Button
+              variant="primary"
               href="#booking"
             >
               احجز غسيلك
               <span aria-hidden="true">←</span>
-            </a>
+            </Button>
 
             <WhatsAppLink
               fallback={
-                <a
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#086BCB] bg-white px-6 py-2.5 text-sm font-bold text-[#086BCB] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#086BCB] hover:text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#086BCB]"
+                <Button
+                  variant="outline"
                   href="#booking"
                 >
                   تواصل معنا
-                </a>
+                </Button>
               }
             />
           </div>

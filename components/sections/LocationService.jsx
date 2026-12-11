@@ -1,3 +1,4 @@
+import Button from "../ui/Button";
 export default function LocationService() {
   return (
     <section
@@ -32,15 +33,15 @@ export default function LocationService() {
         <p className="mb-5 text-[15px] leading-8 text-[#4a637c] min-[721px]:text-base">
           منوصل ل موقعك و منعتني بسيارتك.
         </p>
-        <a
-          className="inline-flex min-h-[46px] items-center justify-center gap-3 rounded-full bg-brand px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0756a5] motion-reduce:transform-none"
+        <Button
+          variant="primary"
           href="#booking"
         >
           احجز غسيلك
           <svg className="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M19 12H5m7 7-7-7 7-7" />
           </svg>
-        </a>
+        </Button>
       </div>
     </section>
   );

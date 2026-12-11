@@ -1,3 +1,4 @@
+import Button from "./ui/Button";
 const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
 const url = /^[1-9][0-9]{6,14}$/.test(number ?? "")
   ? `https://wa.me/${number}`
@@ -6,13 +7,11 @@ const url = /^[1-9][0-9]{6,14}$/.test(number ?? "")
 export default function WhatsAppLink({ floating = false, fallback = null }) {
   if (!url) return fallback;
 
-  const classes = floating
-    ? "fixed right-4 bottom-4 z-50 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_4px_16px_rgba(37,211,102,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1EBE5D] active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#25D366]"
-     : "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#086BCB] bg-white px-6 py-3 font-bold text-[#086BCB] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#086BCB] hover:text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber-500";
-
   return (
-    <a
-      className={classes}
+    <Button
+      variant={floating ? "whatsapp" : "outline"}
+      size={floating ? "icon" : "md"}
+      className={floating ? "fixed right-4 bottom-4 z-50" : ""}
       href={url}
       target="_blank"
       rel="noopener noreferrer"
@@ -45,6 +44,6 @@ export default function WhatsAppLink({ floating = false, fallback = null }) {
     <path d="M9 8.3 7.8 9.5c0 3 3.8 6.7 6.7 6.7l1.2-1.2-2-1.6-1 .9a6 6 0 0 1-3-3l.9-1Z" />
   </svg>
 )}
-    </a>
+    </Button>
   );
 }

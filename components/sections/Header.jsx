@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "../ui/Button";
 import { useEffect, useState } from "react";
 
 const navLinks = [
@@ -47,12 +48,12 @@ export default function Header() {
         ))}
       </nav>
 
-      <a
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-90 min-[721px]:px-6 min-[721px]:text-base"
+      <Button
+        variant="primary" size="sm" className="min-[721px]:px-6 min-[721px]:text-base"
         href="#booking"
       >
         احجز غسيلك
-      </a>
+      </Button>
     </header>
   );
 }

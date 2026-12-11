@@ -1,16 +1,37 @@
+
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #09264d;
+  /* Brand Colors */
   --color-brand: #0869ce;
+  --color-brand-hover: #0759a8;
+  --color-ink: #09264d;
   --color-ice: #eaf5ff;
   --color-line: #c9deef;
+  --color-muted: #536981;
+  --color-carousel-dot: #9db8d2;
+
+  /* Typography */
   --font-sans: Tajawal, Tahoma, Arial, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 6px 22px #143b6510;
+  --shadow-card-hover: 0 12px 30px #143b6520;
+  --shadow-carousel-arrow: 0 4px 14px #143b6518;
+
+  /* Animations */
   --animate-review-shift: review-shift 250ms ease-out;
 
   @keyframes review-shift {
-    from { opacity: 0.72; transform: translateX(8px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+      opacity: 0.72;
+      transform: translateX(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 }
 

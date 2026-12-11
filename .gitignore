@@ -1,4 +1,22 @@
+# Dependencies
 node_modules/
+
+# Next.js
 .next/
+out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private booking data
 data/
-.env*.local
+
+# Deployment
+.netlify/
+
+# Temporary files
+*.bak
+*.log
+*.tsbuildinfo
