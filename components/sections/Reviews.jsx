@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Carousel from "../Carousel";
-
+import CarouselDots from "../ui/CarouselDots";
 const reviews = [
   { text: "خدمة ممتازة وبالوقت المحدد. التنظيف كان دقيق ومرتب.", image: "exterior" },
   { text: "السيارة صارت نظيفة كأنها جديدة.", image: "hero" },
@@ -89,20 +89,12 @@ export default function Reviews() {
           ))}
         </div>
 
-        <div className="mt-2 flex items-center justify-center gap-1" role="group" aria-label="مواضع آراء الزبائن">
-          {reviews.map((review, index) => (
-            <button
-              key={review.text}
-              type="button"
-              className="grid min-h-11 place-items-center rounded-full"
-              aria-label={`انتقل إلى الموضع ${index + 1}`}
-              aria-current={index === offset ? "true" : undefined}
-              onClick={() => setOffset(index)}
-            >
-              <span className={`size-2 rounded-full ${index === offset ? "bg-brand" : "bg-[#9db8d2]"}`} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
+        <CarouselDots
+  count={reviews.length}
+  current={offset}
+  onChange={setOffset}
+  label="مواضع آراء الزبائن"
+/>
       </div>
     </section>
   );

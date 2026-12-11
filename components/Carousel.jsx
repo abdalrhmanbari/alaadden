@@ -2,6 +2,7 @@
 "use client";
 
 import { Children, useEffect, useRef, useState } from "react";
+import CarouselDots from "./ui/CarouselDots";
 
 const arrowClass =
   "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl font-bold leading-none text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice disabled:cursor-not-allowed disabled:opacity-35 min-[721px]:grid motion-reduce:transition-none";
@@ -61,7 +62,10 @@ export default function Carousel({
   children,
 }) {
   const track = useRef(null);
-  const scrollData = useRef({ points: [0], rtl: false });
+  const scrollData = useRef({
+    points: [0],
+    rtl: false,
+  });
 
   const items = Children.toArray(children);
   const itemCount = items.length;
@@ -211,38 +215,12 @@ export default function Carousel({
         )}
       </div>
 
-      {/* Pagination */}
-      {position.last > 0 && (
-        <div
-          className="mt-2 flex items-center justify-center gap-1"
-          role="group"
-          aria-label="مواضع السلايدر"
-        >
-          {Array.from(
-            { length: position.last + 1 },
-            (_, index) => {
-              const active = position.current === index;
-
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  className="grid min-h-9 min-w-[27px] place-items-center border-0 bg-transparent"
-                  aria-label={`انتقل إلى الموضع ${index + 1}`}
-                  aria-current={active ? "true" : undefined}
-                  onClick={() => go(index)}
-                >
-                  <span
-                    className={`size-2 rounded-full transition-colors duration-200 ${
-                      active ? "bg-brand" : "bg-carousel-dot"
-                    }`}
-                  />
-                </button>
-              );
-            }
-          )}
-        </div>
-      )}
+<CarouselDots
+  count={position.last + 1}
+  current={position.current}
+  onChange={go}
+  label="مواضع السلايدر"
+/>
     </div>
   );
 }
