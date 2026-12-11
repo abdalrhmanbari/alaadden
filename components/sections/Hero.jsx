@@ -29,6 +29,7 @@
 
             <div className="flex flex-wrap justify-center gap-3">
               <a
+               href="#booking"
               className="inline-flex min-h-11 items-center justify-center cursor-pointer rounded-full border-2  border-brand bg-brand px-[clamp(1.1rem,3vw,2.5rem)] py-2.5 font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5  hover:border-[#086BCB] hover:bg-white hover:text-[#086BCB] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber-500"
                > احجز الآن
               </a>
