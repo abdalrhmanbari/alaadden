@@ -4,6 +4,7 @@ import { packages } from "./packages";
 import {
   Header,
   Hero,
+  LocationService,
   Benefits,
   Reviews,
   Footer,
@@ -27,6 +28,7 @@ export default function Home() {
       <main id="home">
         <Hero />
         <div className="wrap">
+          <LocationService />
           <section id="packages">
             <h2>
               باقات <em>الغسيل</em>

@@ -1,10 +1,9 @@
-export default function PackageCard({ plan: p, onSelect }) {
+export default function PackageCard({ plan: p, onSelect, featured = false }) {
   return (
     <article
-      key={p.id}
-      className={"card " + (p.id === "complete" ? "featured" : "")}
+      className={"card " + (featured ? "featured" : "")}
     >
-      {p.id === "complete" && <small>★ الأكثر طلباً</small>}
+      {featured && <small>★ الأكثر طلباً</small>}
       <img src={"/img/" + (p.image || p.id) + ".webp"} alt={p.name} />
       <div className="inside">
         <h3>{p.name}</h3>
@@ -26,15 +25,15 @@ export default function PackageCard({ plan: p, onSelect }) {
           </ul>
         </details>
         {!p.example && (
-        <a
-          className={"btn " + (p.id === "complete" ? "" : "outline")}
-          href="#booking"
-          onClick={() => {
-            onSelect(p.id);
-          }}
-        >
-          حجز الخدمة
-        </a>
+          <a
+            className={"btn " + (featured ? "" : "outline")}
+            href="#booking"
+            onClick={() => {
+              onSelect(p.id);
+            }}
+          >
+            حجز الخدمة
+          </a>
         )}
       </div>
     </article>

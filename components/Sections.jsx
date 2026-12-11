@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header ref={header} className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <a href="#home">
-        <img className="logo" src="/img/logo.webp" alt="علاء الدين" />
+        <img className="logo" src="/img/logo.png" alt="علاء الدين" />
       </a>
       <nav aria-label="القائمة الرئيسية">
         <a href="#home">الرئيسية</a>
@@ -127,7 +127,7 @@ export function Reviews() {
     if (!canRotate || hovering || focused) return;
     const timer = window.setInterval(() => {
       setOffset((current) => (current + 1) % reviews.length);
-    }, 5000);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, [canRotate, hovering, focused]);
 
@@ -187,8 +187,37 @@ function ReviewCard({ review }) {
 export function Footer() {
   return (
     <footer className="end">
-      <img className="logo" src="/img/logo.webp" alt="علاء الدين" /> مغسلة
+      <img className="logo" src="/img/logo.png" alt="علاء الدين" /> مغسلة
       سيارات متنقّلة
     </footer>
+  );
+}
+
+export function LocationService() {
+  return (
+    <section className="aladdin-location-v2" aria-label="خدمة غسيل السيارات المتنقلة" dir="rtl">
+      <div className="aladdin-location-v2__visual">
+        <img
+          className="aladdin-location-v2__car"
+          src="/images/car-location.webp"
+          alt="سيارة مع علامة تحديد الموقع"
+          width={360}
+          height={360}
+          loading="lazy"
+        />
+      </div>
+      <div className="aladdin-location-v2__content">
+        <span className="aladdin-location-v2__eyebrow">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          خدمة متنقلة
+        </span>
+        <h2 className="aladdin-location-v2__heading">وين سيارتك اليوم؟</h2>
+        <p className="aladdin-location-v2__description">نوصلك لموقعك ونعتني بسيارتك.</p>
+        <a className="aladdin-location-v2__cta" href="#booking">
+          احجز غسيلك
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </section>
   );
 }
