@@ -58,7 +58,7 @@ export default function PackageCard({
 
           ${
             isCentered
-              ? "min-[951px]:-translate-y-4 min-[951px]:border-brand min-[951px]:shadow-[0_12px_32px_#086BCB30]"
+              ? "min-[951px]:-translate-y-10 min-[951px]:border-brand min-[951px]:shadow-[0_12px_32px_#086BCB30]"
               : "min-[951px]:translate-y-0 min-[951px]:border-line min-[951px]:shadow-[0_6px_22px_#143b6510]"
           }
         `}
