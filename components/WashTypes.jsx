@@ -53,7 +53,7 @@ export default function WashTypes() {
         </p>
       </div>
 
-      <div className="mx-auto grid max-w-[1080px] grid-cols-2 items-stretch gap-3 min-[721px]:gap-5">
+      <div className="mx-auto grid max-w-[1080px] grid-cols-1 sm:grid-cols-2 items-stretch gap-3 min-[721px]:gap-5">
         {washTypes.map((item) => (
           <article
             className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-white text-right shadow-[0_6px_22px_#143b6510] transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_28px_#143b6520] motion-reduce:transform-none min-[721px]:rounded-[18px]"
