@@ -30,57 +30,105 @@ export default function Footer() {
 
       <div className="mx-auto max-w-[1260px] px-5 pb-5 pt-10 sm:px-8 sm:pt-14">
 
-        {/* Booking CTA */}
-        <section
-          aria-labelledby="footer-cta-heading"
-          className="flex flex-col gap-5 rounded-[24px] border border-[#dce9f5] bg-white/85 p-5 shadow-[0_12px_32px_#143b650a] sm:p-7 md:flex-row md:items-center md:justify-between md:gap-8"
-        >
-          <div className="max-w-2xl">
-            <p className="mb-2 text-xs font-extrabold tracking-wide text-[#086BCB]">
-              عناية متنقلة لسيارتك
-            </p>
 
-            <h2
-              id="footer-cta-heading"
-              className="text-xl font-extrabold leading-snug text-[#17365b] sm:text-2xl"
-            >
-              جاهز تعطي سيارتك العناية اللي بتستحقها؟
-            </h2>
-
-            <p className="mt-2 text-sm leading-7 text-[#536981]">
-              اختار نوع الغسيل والباقـة المناسبة، وحدّد موعدك ومكانك بكل سهولة.
-            </p>
-          </div>
-
-
-<div className="flex w-full shrink-0 flex-row flex-nowrap items-center gap-2 md:w-auto md:gap-3">
-  <div className="min-w-0 flex-1 md:flex-none">
-<Button
-  variant="primary"
-  href="#booking"
-  className="w-full justify-center whitespace-nowrap text-sm px-3 md:w-auto md:px-5"
+{/* Booking CTA */}
+<section
+  aria-labelledby="footer-cta-heading"
+  className="
+    flex flex-col gap-5
+    rounded-[22px]
+    border border-[#dce9f5]
+    bg-white/90
+    p-4
+    shadow-[0_12px_32px_#143b650a]
+    sm:p-7
+    md:flex-row md:items-center
+    md:justify-between md:gap-8
+  "
 >
-  احجز غسيلك
-  <span className="shrink-0" aria-hidden="true">←</span>
-</Button>
+  {/* Text */}
+  <div className="max-w-2xl text-center md:text-right">
+    <p className="mb-2 text-xs font-extrabold tracking-wide text-[#086BCB]">
+      عناية متنقلة لسيارتك
+    </p>
+
+    <h2
+      id="footer-cta-heading"
+      className="text-lg font-extrabold leading-[1.6] text-[#17365b] sm:text-2xl"
+    >
+      جاهز تعطي سيارتك العناية اللي بتستحقها؟
+    </h2>
+
+    <p className="mt-2 text-[13px] leading-7 text-[#536981] sm:text-sm">
+      اختار نوع الغسيل والباقـة المناسبة، وحدّد موعدك ومكانك بكل سهولة.
+    </p>
   </div>
 
-  <div className="min-w-0 flex-1 md:flex-none [&>*]:w-full [&>*]:justify-center md:[&>*]:w-auto">
-    <WhatsAppLink
-      fallback={
-        <Button
-          variant="outline"
-          href="#booking"
-  className="w-full justify-center whitespace-nowrap text-sm px-3 md:w-auto md:px-5"        >
-          تواصل معنا
-        </Button>
-      }
-    />
+  {/* Buttons */}
+  <div
+    className="
+      grid w-full shrink-0
+      grid-cols-2 gap-2
+      md:flex md:w-auto md:gap-3
+    "
+  >
+    {/* Booking */}
+    <Button
+      variant="primary"
+      href="#booking"
+      className="
+        !flex !h-12 !min-w-0 !w-full
+        !items-center !justify-center
+        !gap-1 !whitespace-nowrap
+        !px-2 !text-xs
+        sm:!text-sm
+        md:!h-auto md:!w-auto md:!px-5
+      "
+    >
+      <span className="whitespace-nowrap">
+        احجز غسيلك
+      </span>
+
+      <span className="shrink-0" aria-hidden="true">
+        ←
+      </span>
+    </Button>
+
+    {/* WhatsApp */}
+    <div
+      className="
+        min-w-0
+        [&>*]:!flex
+        [&>*]:!h-12
+        [&>*]:!w-full
+        [&>*]:!min-w-0
+        [&>*]:!items-center
+        [&>*]:!justify-center
+        [&>*]:!gap-1
+        [&>*]:!whitespace-nowrap
+        [&>*]:!px-2
+        [&>*]:!text-xs
+        sm:[&>*]:!text-sm
+        md:[&>*]:!h-auto
+        md:[&>*]:!w-auto
+        md:[&>*]:!px-5
+      "
+    >
+      <WhatsAppLink
+        fallback={
+          <Button
+            variant="outline"
+            href="#booking"
+            className="!h-12 !w-full !justify-center !whitespace-nowrap !px-2 !text-xs sm:!text-sm md:!h-auto md:!w-auto md:!px-5"
+          >
+            تواصل معنا
+          </Button>
+        }
+      />
+    </div>
   </div>
+</section>
 
-</div>
-
-        </section>
 
         {/* Footer Content */}
         <div className="grid grid-cols-1 gap-9 py-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-[1.4fr_0.8fr_1fr] lg:gap-14 lg:py-14">
