@@ -1,3 +1,4 @@
+
 export default function CarouselDots({
   count,
   current,
@@ -20,7 +21,12 @@ export default function CarouselDots({
           <button
             key={index}
             type="button"
-            className="grid size-9 shrink-0 place-items-center rounded-full border-0 bg-transparent"
+            className="
+              grid size-7 shrink-0
+              place-items-center
+              rounded-full border-0 bg-transparent
+              min-[721px]:size-9
+            "
             aria-label={`انتقل إلى الموضع ${index + 1}`}
             aria-current={active ? "true" : undefined}
             onClick={() => onChange(index)}
