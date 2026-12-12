@@ -71,8 +71,7 @@ export default function Footer() {
         <Button
           variant="outline"
           href="#booking"
-          className="w-full justify-center md:w-auto"
-        >
+  className="w-full justify-center whitespace-nowrap text-sm px-3 md:w-auto md:px-5"        >
           تواصل معنا
         </Button>
       }
