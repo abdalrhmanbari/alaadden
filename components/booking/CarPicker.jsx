@@ -52,8 +52,7 @@ export default function CarPicker({ value, onChange }) {
     >
       <div className="flex min-h-[54px] w-full items-center gap-2 rounded-[14px] border border-[#a9bed3] bg-linear-to-b from-white to-[#f8fbff] px-3 transition focus-within:border-brand focus-within:shadow-[0_0_0_4px_#0869ce14]">
         <input
-          className="m-0 min-h-[50px] w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-ink outline-none placeholder:text-right placeholder:text-[#536981] focus-visible:outline-none"
-          role="combobox"
+className="m-0 min-h-[50px] w-full min-w-0 flex-1 border-0 bg-transparent p-0 text-base font-normal text-ink outline-none placeholder:font-normal placeholder:text-right placeholder:text-[#536981] focus-visible:outline-none"          role="combobox"
           aria-autocomplete="list"
           aria-expanded={open}
           aria-controls="booking-car-options"
@@ -108,8 +107,7 @@ export default function CarPicker({ value, onChange }) {
                   setOpen(false);
                 }}
               >
-                <span>{brand}</span>
-                {value === brand && (
+<span className="font-normal">{brand}</span>                {value === brand && (
                   <span className="grid size-[23px] shrink-0 place-items-center rounded-full bg-brand text-[13px] font-black text-white" aria-hidden="true">
                     ✓
                   </span>
