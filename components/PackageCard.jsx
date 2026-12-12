@@ -1,71 +1,111 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Button from "./ui/Button";
 
-export default function PackageCard({ plan, onSelect }) {
+export default function PackageCard({
+  plan,
+  onSelect,
+  isCentered = false,
+}) {
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+
   const image = `/img/${plan.image || plan.id}.webp`;
   const isPopular = Boolean(plan.isPopular);
 
+  // Close popup with Escape and prevent background scrolling
+  useEffect(() => {
+    if (!isServicesOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setIsServicesOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isServicesOpen]);
+
   return (
-    <article
-      className={`relative flex h-full flex-col rounded-[20px] bg-white transition-all duration-200 hover:-translate-y-1 ${
-        isPopular
-          ? "border-2 border-brand shadow-[0_8px_28px_#086BCB26] hover:shadow-[0_12px_32px_#086BCB35]"
-          : "border border-line shadow-[0_6px_22px_#143b6510] hover:shadow-[0_12px_30px_#143b6520]"
-      }`}
-    >
-      {isPopular && (
-        <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-5 py-1.5 text-xs font-extrabold text-white shadow-md">
-          ★ الأكثر طلباً
-        </span>
-      )}
+    <>
+      <article
+        className={`
+          relative flex h-full flex-col
+          rounded-[20px] bg-white
+          transition-all duration-200
+          min-[951px]:duration-300
+          motion-reduce:transition-none
+          max-[951px]:hover:-translate-y-1
 
-      <div className="overflow-hidden rounded-t-[18px]">
-        <img
-          src={image}
-          alt={plan.name}
-          width={900}
-          height={500}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[1.8] w-full object-cover"
-        />
-      </div>
+          ${
+            isPopular
+              ? "border-2 border-brand shadow-[0_8px_28px_#086BCB26] max-[951px]:hover:shadow-[0_12px_32px_#086BCB35]"
+              : "border border-line shadow-[0_6px_22px_#143b6510] max-[951px]:hover:shadow-[0_12px_30px_#143b6520]"
+          }
 
-      <div className="flex flex-1 flex-col p-4 min-[721px]:p-5">
-        <h3 className="text-center text-xl font-extrabold">
-          {plan.name}
-        </h3>
+          min-[951px]:border-2
 
+          ${
+            isCentered
+              ? "min-[951px]:-translate-y-4 min-[951px]:border-brand min-[951px]:shadow-[0_12px_32px_#086BCB30]"
+              : "min-[951px]:translate-y-0 min-[951px]:border-line min-[951px]:shadow-[0_6px_22px_#143b6510]"
+          }
+        `}
+      >
+        {isPopular && (
+          <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-5 py-1.5 text-xs font-extrabold text-white shadow-md">
+            ★ الأكثر طلباً
+          </span>
+        )}
 
-        <div className="my-2 flex items-baseline justify-center gap-2 text-center">
-          <strong className="text-[32px] font-extrabold text-brand" dir="ltr">
-            ${plan.price}
-          </strong>
-
-          {plan.old && (
-            <del className="text-sm text-slate-500" dir="ltr">
-              ${plan.old}
-            </del>
-          )}
+        {/* Package Image */}
+        <div className="overflow-hidden rounded-t-[18px]">
+          <img
+            src={image}
+            alt={plan.name}
+            width={900}
+            height={500}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[1.8] w-full object-cover"
+          />
         </div>
 
-        <ul className="my-2 space-y-1.5">
-          {plan.services.slice(0, 2).map((service) => (
-            <li
-              className="before:me-2 before:text-brand before:content-['✓']"
-              key={service}
+        <div className="flex flex-1 flex-col p-4 min-[721px]:p-5">
+          <h3 className="text-center text-xl font-extrabold">
+            {plan.name}
+          </h3>
+
+          {/* Price */}
+          <div className="my-2 flex items-baseline justify-center gap-2 text-center">
+            <strong
+              className="text-[32px] font-extrabold text-brand"
+              dir="ltr"
             >
-              {service}
-            </li>
-          ))}
-        </ul>
+              ${plan.price}
+            </strong>
 
-        <details className="mb-5">
-          <summary className="cursor-pointer font-bold text-brand">
-            عرض كل الخدمات
-          </summary>
+            {plan.old && (
+              <del className="text-sm text-slate-500" dir="ltr">
+                ${plan.old}
+              </del>
+            )}
+          </div>
 
-          <ul className="mt-2 space-y-1.5">
-            {plan.services.slice(2).map((service) => (
+          {/* First Two Services */}
+          <ul className="my-2 space-y-1.5">
+            {plan.services.slice(0, 2).map((service) => (
               <li
                 className="before:me-2 before:text-brand before:content-['✓']"
                 key={service}
@@ -74,20 +114,187 @@ export default function PackageCard({ plan, onSelect }) {
               </li>
             ))}
           </ul>
-        </details>
 
-        {!plan.example && (
-          <Button
-            variant={plan.isPopular ? "primary" : "outline"}
-            shape="rounded"
-            className="mt-auto"
-            href="#booking"
-            onClick={() => onSelect(plan.id)}
+          {/* Open Services Popup */}
+
+<button
+  type="button"
+  onClick={() => setIsServicesOpen(true)}
+  className="mb-5 inline-flex items-center gap-2 text-right font-bold text-brand transition hover:opacity-75"
+>
+  عرض كل الخدمات
+
+  <svg
+    className="size-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+</button>
+
+
+          {/* Booking Button */}
+          {!plan.example && (
+            <Button
+              variant={isCentered ? "primary" : "outline"}
+              shape="rounded"
+              className="mt-auto"
+              href="#booking"
+              onClick={() => onSelect(plan.id)}
+            >
+              حجز الخدمة
+            </Button>
+          )}
+        </div>
+      </article>
+
+      {/* Services Modal */}
+      {isServicesOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-3 backdrop-blur-[3px] sm:p-5"
+            onClick={() => setIsServicesOpen(false)}
           >
-            حجز الخدمة
-          </Button>
+            <div
+              dir="ltr"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`package-${plan.id}-title`}
+              onClick={(event) => event.stopPropagation()}
+              className="
+                relative grid
+                h-[min(760px,90vh)]
+                w-full max-w-5xl
+                grid-cols-1
+                grid-rows-[220px_minmax(0,1fr)]
+                overflow-hidden
+                rounded-[24px]
+                bg-white
+                shadow-2xl
+                md:grid-cols-2
+                md:grid-rows-1
+                animate-in fade-in zoom-in-95 duration-200
+              "
+            >
+              {/* LEFT: Image */}
+              <div className="relative min-h-0 overflow-hidden bg-slate-100">
+                <img
+                  src={image}
+                  alt={plan.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* RIGHT: Package Details */}
+              <div
+                dir="rtl"
+                className="relative flex min-h-0 flex-col p-5 sm:p-7"
+              >
+                {/* Close Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsServicesOpen(false)}
+                  aria-label="إغلاق"
+                  className="
+                    absolute right-5 top-5 z-20
+                    flex size-9 items-center justify-center
+                    rounded-full bg-slate-100
+                    text-xl text-slate-600
+                    transition hover:bg-slate-200
+                  "
+                >
+                  ×
+                </button>
+
+                {/* Header */}
+                <div className="mb-5 shrink-0 pe-10 mt-10">
+                  <h2
+                    id={`package-${plan.id}-title`}
+                    className="text-2xl font-extrabold text-slate-900"
+                  >
+                    {plan.name}
+                  </h2>
+
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <strong
+                      className="text-3xl font-extrabold text-brand"
+                      dir="ltr"
+                    >
+                      ${plan.price}
+                    </strong>
+
+                    {plan.old && (
+                      <del
+                        className="text-sm text-slate-400"
+                        dir="ltr"
+                      >
+                        ${plan.old}
+                      </del>
+                    )}
+                  </div>
+
+                  <p className="mt-2 text-sm text-slate-500">
+                    جميع الخدمات المشمولة بهذه الباقة
+                  </p>
+                </div>
+
+                <div className="mb-4 h-px shrink-0 bg-line" />
+
+                {/* All Services */}
+                <div className="min-h-0 flex-1 overflow-y-auto pe-1">
+                  <h3 className="mb-4 text-lg font-extrabold">
+                    الخدمات المشمولة
+                  </h3>
+
+                  <ul className="space-y-4">
+                    {plan.services.map((service, index) => (
+                      <li
+                        key={service}
+                        className="flex items-start gap-3 text-[15px] leading-7 text-slate-700"
+                      >
+                        <span className="
+                          mt-1 flex size-6 shrink-0
+                          items-center justify-center
+                          rounded-full bg-blue-50
+                          text-sm font-bold text-brand
+                        ">
+                          ✓
+                        </span>
+
+                        <span>{service}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Booking Button */}
+                {!plan.example && (
+                  <div className="mt-5 shrink-0 border-t border-line pt-4">
+                    <Button
+                      variant={isCentered ? "primary" : "outline"}
+                      shape="rounded"
+                      className="w-full"
+                      href="#booking"
+                      onClick={() => {
+                        setIsServicesOpen(false);
+                        onSelect(plan.id);
+                      }}
+                    >
+                      حجز الخدمة
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
         )}
-      </div>
-    </article>
+    </>
   );
 }

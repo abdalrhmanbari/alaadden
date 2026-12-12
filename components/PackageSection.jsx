@@ -9,8 +9,8 @@ export default function PackageSection() {
   const { choosePackage } = useBooking();
 
   return (
-    <section id="packages" className="my-14 min-[721px]:my-20">
-      <h2 className="mb-6 text-center text-[clamp(26px,3vw,42px)] font-extrabold">
+    <section id="packages" className="my-14 min-[721px]:my-24">
+      <h2 className="mb-10 text-center text-[clamp(26px,3vw,42px)] font-extrabold">
         باقات <em>الغسيل</em>
       </h2>
       <Carousel label="تصفّح باقات الغسيل" variant="packages">

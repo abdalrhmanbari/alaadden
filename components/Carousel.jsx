@@ -1,13 +1,26 @@
 
 "use client";
 
-import { Children, useEffect, useRef, useState } from "react";
+import {
+  Children,
+  cloneElement,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import CarouselDots from "./ui/CarouselDots";
 
 const arrowClass =
   "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl font-bold leading-none text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice disabled:cursor-not-allowed disabled:opacity-35 min-[721px]:grid motion-reduce:transition-none";
 
-function CarouselArrow({ side, label, disabled, onClick, children }) {
+function CarouselArrow({
+  side,
+  label,
+  disabled,
+  onClick,
+  children,
+}) {
   return (
     <button
       type="button"
@@ -23,7 +36,12 @@ function CarouselArrow({ side, label, disabled, onClick, children }) {
 
 function getScrollPoints(element) {
   const rtl = getComputedStyle(element).direction === "rtl";
-  const max = Math.max(0, element.scrollWidth - element.clientWidth);
+
+  const max = Math.max(
+    0,
+    element.scrollWidth - element.clientWidth
+  );
+
   const first = element.firstElementChild;
   const points = [0];
 
@@ -62,6 +80,7 @@ export default function Carousel({
   children,
 }) {
   const track = useRef(null);
+
   const scrollData = useRef({
     points: [0],
     rtl: false,
@@ -70,6 +89,9 @@ export default function Carousel({
   const items = Children.toArray(children);
   const itemCount = items.length;
   const isPackages = variant === "packages";
+
+  const [centeredIndex, setCenteredIndex] = useState(1);
+  const [leftmostIndex, setLeftmostIndex] = useState(0);
 
   const [position, setPosition] = useState({
     current: 0,
@@ -82,6 +104,60 @@ export default function Carousel({
     if (!element) return;
 
     function syncPosition() {
+      if (isPackages) {
+        const trackRect = element.getBoundingClientRect();
+
+        // Find center package
+        const trackCenter =
+          trackRect.left + trackRect.width / 2;
+
+        let centerIndex = 0;
+        let minDistance = Infinity;
+
+        // Find leftmost visible package
+        const viewportLeft =
+          trackRect.left + element.clientLeft;
+
+        const viewportRight =
+          viewportLeft + element.clientWidth;
+
+        let leftIndex = 0;
+        let leftPosition = Infinity;
+
+        Array.from(element.children).forEach(
+          (child, index) => {
+            const rect = child.getBoundingClientRect();
+
+            // Center detection
+            const cardCenter =
+              rect.left + rect.width / 2;
+
+            const distance = Math.abs(
+              cardCenter - trackCenter
+            );
+
+            if (distance < minDistance) {
+              minDistance = distance;
+              centerIndex = index;
+            }
+
+            // Leftmost visible card detection
+            const isVisible =
+              rect.right > viewportLeft &&
+              rect.left < viewportRight;
+
+            if (isVisible && rect.left < leftPosition) {
+              leftPosition = rect.left;
+              leftIndex = index;
+            }
+          }
+        );
+
+        setCenteredIndex(centerIndex);
+        setLeftmostIndex(leftIndex);
+      }
+
+      // Original carousel position logic
       const { points, rtl } = scrollData.current;
       const last = points.length - 1;
 
@@ -106,7 +182,8 @@ export default function Carousel({
       });
 
       setPosition((previous) =>
-        previous.current === current && previous.last === last
+        previous.current === current &&
+        previous.last === last
           ? previous
           : { current, last }
       );
@@ -135,8 +212,9 @@ export default function Carousel({
       observer.disconnect();
       element.removeEventListener("scroll", syncPosition);
     };
-  }, [itemCount, variant]);
+  }, [itemCount, variant, isPackages]);
 
+  // Original navigation: no looping
   function go(index) {
     const element = track.current;
 
@@ -175,18 +253,45 @@ export default function Carousel({
           ref={track}
           tabIndex={0}
           aria-label="اسحب للتنقل"
-          className="flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pt-[18px] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [overscroll-behavior-inline:contain] [touch-action:pan-x_pan-y] min-[601px]:gap-[18px] motion-reduce:scroll-auto"
+          className={`
+            flex min-w-0 snap-x snap-mandatory
+            gap-3 overflow-x-auto scroll-smooth
+            pt-[18px] pb-3
+            [scrollbar-width:none]
+            [&::-webkit-scrollbar]:hidden
+            [overscroll-behavior-inline:contain]
+            [touch-action:pan-x_pan-y]
+            min-[601px]:gap-[18px]
+            motion-reduce:scroll-auto
+
+            ${
+              isPackages
+                ? "min-[951px]:pt-12 min-[951px]:pb-6"
+                : ""
+            }
+          `}
         >
           {items.map((item, index) => (
             <div
               key={item.key ?? index}
-              className={`flex min-w-0 shrink-0 snap-start basis-[calc(100%_-_32px)] [&>*]:w-full min-[601px]:basis-[calc((100%_-_18px)/2)] ${
-                isPackages
-                  ? "min-[951px]:basis-[calc((100%_-_36px)/3)]"
-                  : ""
-              }`}
+              className={`
+                flex min-w-0 shrink-0 snap-start
+                basis-[calc(100%_-_32px)]
+                [&>*]:w-full
+                min-[601px]:basis-[calc((100%_-_18px)/2)]
+
+                ${
+                  isPackages
+                    ? "min-[951px]:basis-[calc((100%_-_36px)/3)]"
+                    : ""
+                }
+              `}
             >
-              {item}
+             {isPackages
+  ? cloneElement(item, {
+      isCentered: centeredIndex === index,
+    })
+  : item}
             </div>
           ))}
         </div>
@@ -215,12 +320,12 @@ export default function Carousel({
         )}
       </div>
 
-<CarouselDots
-  count={position.last + 1}
-  current={position.current}
-  onChange={go}
-  label="مواضع السلايدر"
-/>
+      <CarouselDots
+        count={position.last + 1}
+        current={position.current}
+        onChange={go}
+        label="مواضع السلايدر"
+      />
     </div>
   );
 }
