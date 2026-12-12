@@ -10,10 +10,8 @@ import {
 } from "react";
 
 import CarouselDots from "./ui/CarouselDots";
-
 const arrowClass =
-  "grid size-10 shrink-0 place-items-center rounded-full border border-line bg-white text-xl font-bold text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice focus-visible:outline-2 focus-visible:outline-brand motion-reduce:transition-none";
-
+  "hidden size-10 shrink-0 place-items-center rounded-full border border-line bg-white text-xl font-bold text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice min-[721px]:grid motion-reduce:transition-none";
 function CarouselArrow({ label, onClick, children }) {
   return (
     <button
