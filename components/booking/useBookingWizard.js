@@ -54,7 +54,7 @@ export default function useBookingWizard() {
   function useCurrentLocation() {
     setError("");
     if (!navigator.geolocation) {
-      setError("متصفحك لا يدعم تحديد الموقع. اختار إدخال العنوان يدوياً.");
+      setError("متصفحك لا يدعم تحديد الموقع. قم بأختيار إدخال العنوان يدوياً.");
       return;
     }
 
@@ -92,11 +92,11 @@ export default function useBookingWizard() {
           longitude: null,
         }));
         if (geoError.code === 1) {
-          setError("إذن الوصول للموقع مرفوض. اسمح للمتصفح باستخدام موقعك أو اختار الإدخال اليدوي.");
+          setError("إذن الوصول للموقع مرفوض. اسمح للمتصفح باستخدام موقعك أو قم بأختيار الإدخال اليدوي.");
         } else if (geoError.code === 2) {
-          setError("تعذّر تحديد موقعك حالياً. جرّب مرة تانية أو أدخل العنوان يدوياً.");
+          setError("تعذّر تحديد موقعك حالياً. حاول مرة أخرى أو قم بأدخال العنوان يدوياً.");
         } else {
-          setError("استغرق تحديد الموقع وقتاً طويلاً. جرّب مرة تانية أو أدخل العنوان يدوياً.");
+          setError("استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو قم بأدخال العنوان يدوياً.");
         }
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
@@ -211,7 +211,7 @@ export default function useBookingWizard() {
       setFields(initial);
       move(3);
     } catch {
-      setError("تعذّر الاتصال. جرّب مرة تانية.");
+      setError("تعذّر الاتصال. حاول مرة أخرى.");
     } finally {
       setBusy(false);
     }

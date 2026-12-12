@@ -52,26 +52,35 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <Button
-              variant="primary"
-              href="#booking"
-            >
-              احجز غسيلك
-              <span aria-hidden="true">←</span>
-            </Button>
 
-            <WhatsAppLink
-              fallback={
-                <Button
-                  variant="outline"
-                  href="#booking"
-                >
-                  تواصل معنا
-                </Button>
-              }
-            />
-          </div>
+<div className="flex w-full shrink-0 flex-row flex-nowrap items-center gap-2 md:w-auto md:gap-3">
+  <div className="min-w-0 flex-1 md:flex-none">
+<Button
+  variant="primary"
+  href="#booking"
+  className="w-full justify-center whitespace-nowrap text-sm px-3 md:w-auto md:px-5"
+>
+  احجز غسيلك
+  <span className="shrink-0" aria-hidden="true">←</span>
+</Button>
+  </div>
+
+  <div className="min-w-0 flex-1 md:flex-none [&>*]:w-full [&>*]:justify-center md:[&>*]:w-auto">
+    <WhatsAppLink
+      fallback={
+        <Button
+          variant="outline"
+          href="#booking"
+          className="w-full justify-center md:w-auto"
+        >
+          تواصل معنا
+        </Button>
+      }
+    />
+  </div>
+
+</div>
+
         </section>
 
         {/* Footer Content */}
