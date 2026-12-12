@@ -1,13 +1,49 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
 import Carousel from "../Carousel";
-import CarouselDots from "../ui/CarouselDots";
+
 const reviews = [
-  { text: "خدمة ممتازة وبالوقت المحدد. التنظيف كان دقيق ومرتب.", image: "exterior" },
-  { text: "السيارة صارت نظيفة كأنها جديدة.", image: "hero" },
-  { text: "الحجز كان سهل، والفريق وصل لعند البيت.", image: "complete" },
-  { text: "تنظيف المقاعد فرّق معي كتير.", image: "interior" },
+  {
+    id: 1,
+    text: "خدمة ممتازة وبالوقت المحدد. التنظيف كان دقيق ومرتب.",
+    image: "exterior",
+  },
+  {
+    id: 2,
+    text: "السيارة صارت نظيفة كأنها جديدة.",
+    image: "hero",
+  },
+  {
+    id: 3,
+    text: "الحجز كان سهل، والفريق وصل لعند البيت.",
+    image: "complete",
+  },
+  {
+    id: 4,
+    text: "تنظيف المقاعد فرّق معي كتير.",
+    image: "interior",
+  },
+  {
+    id: 5,
+    text: "خدمة ممتازة وبالوقت المحدد. التنظيف كان دقيق ومرتب.",
+    image: "exterior",
+  },
+  {
+    id: 6,
+    text: "السيارة صارت نظيفة كأنها جديدة.",
+    image: "hero",
+  },
+  {
+    id: 7,
+    text: "الحجز كان سهل، والفريق وصل لعند البيت.",
+    image: "complete",
+  },
+  {
+    id: 8,
+    text: "تنظيف المقاعد فرّق معي كتير.",
+    image: "interior",
+  },
 ];
 
 function ReviewCard({ review }) {
@@ -19,83 +55,50 @@ function ReviewCard({ review }) {
         alt=""
         loading="lazy"
         decoding="async"
+        draggable={false}
       />
-      <p className="text-[clamp(15px,1.18vw,17px)] font-bold">{review.text}</p>
-      <footer className="text-xs text-[#e0edf9]">mazda</footer>
+
+      <p className="text-[clamp(15px,1.18vw,17px)] font-bold">
+        {review.text}
+      </p>
+
+      <footer className="text-xs text-[#e0edf9]">
+        mazda
+      </footer>
     </blockquote>
   );
 }
 
 export default function Reviews() {
-  const [offset, setOffset] = useState(0);
-  const [canRotate, setCanRotate] = useState(false);
-  const [hovering, setHovering] = useState(false);
-  const [focused, setFocused] = useState(false);
-
-  useEffect(() => {
-    const preference = window.matchMedia(
-      "(min-width: 64rem) and (prefers-reduced-motion: no-preference)",
-    );
-    const update = () => setCanRotate(preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (!canRotate || hovering || focused) return undefined;
-    const timer = window.setInterval(() => {
-      setOffset((current) => (current + 1) % reviews.length);
-    }, 4000);
-    return () => window.clearInterval(timer);
-  }, [canRotate, hovering, focused]);
-
-  const ordered = [...reviews.slice(offset), ...reviews.slice(0, offset)];
-
   return (
-    <section className="my-14 min-[721px]:my-20" aria-labelledby="reviews-heading">
+    <section
+      className="my-14 min-[721px]:my-20"
+      aria-labelledby="reviews-heading"
+    >
       <div className="mb-6 text-center">
-        <h2 id="reviews-heading" className="mb-2 text-[clamp(26px,3vw,42px)] font-extrabold">
+        <h2
+          id="reviews-heading"
+          className="mb-2 text-[clamp(26px,3vw,42px)] font-extrabold"
+        >
           آراء <em>الزبائن</em>
         </h2>
+
         <p className="text-sm text-[#647b93]">
           أمثلة توضيحية للتصميم، وليست شهادات أو تقييمات فعلية.
         </p>
       </div>
 
-      <div className="lg:hidden">
-        <Carousel label="تصفّح آراء الزبائن" variant="reviews">
-          {reviews.map((review) => (
-            <ReviewCard key={review.text} review={review} />
-          ))}
-        </Carousel>
-      </div>
-
-      <div
-        className="hidden lg:block"
-        onPointerEnter={() => setHovering(true)}
-        onPointerLeave={() => setHovering(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-        }}
+      <Carousel
+        label="تصفّح آراء الزبائن"
+        variant="reviews"
       >
-        <div
-          className="grid grid-cols-4 gap-[18px] motion-safe:animate-review-shift"
-          key={offset}
-        >
-          {ordered.map((review) => (
-            <ReviewCard key={review.text} review={review} />
-          ))}
-        </div>
-
-        <CarouselDots
-  count={reviews.length}
-  current={offset}
-  onChange={setOffset}
-  label="مواضع آراء الزبائن"
-/>
-      </div>
+        {reviews.map((review) => (
+          <ReviewCard
+            key={review.id}
+            review={review}
+          />
+        ))}
+      </Carousel>
     </section>
   );
 }

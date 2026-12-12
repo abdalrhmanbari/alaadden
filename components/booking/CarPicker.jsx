@@ -107,7 +107,7 @@ className="m-0 min-h-[50px] w-full min-w-0 flex-1 border-0 bg-transparent p-0 te
                   setOpen(false);
                 }}
               >
-<span className="font-normal">{brand}</span>                {value === brand && (
+<span className="font-normal text-[15px]">{brand}</span>                {value === brand && (
                   <span className="grid size-[23px] shrink-0 place-items-center rounded-full bg-brand text-[13px] font-black text-white" aria-hidden="true">
                     ✓
                   </span>

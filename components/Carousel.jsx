@@ -12,21 +12,14 @@ import {
 import CarouselDots from "./ui/CarouselDots";
 
 const arrowClass =
-  "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white text-2xl font-bold leading-none text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice disabled:cursor-not-allowed disabled:opacity-35 min-[721px]:grid motion-reduce:transition-none";
+  "grid size-10 shrink-0 place-items-center rounded-full border border-line bg-white text-xl font-bold text-brand shadow-carousel-arrow transition duration-200 hover:scale-105 hover:bg-ice focus-visible:outline-2 focus-visible:outline-brand motion-reduce:transition-none";
 
-function CarouselArrow({
-  side,
-  label,
-  disabled,
-  onClick,
-  children,
-}) {
+function CarouselArrow({ label, onClick, children }) {
   return (
     <button
       type="button"
-      className={`${arrowClass} ${side}`}
+      className={arrowClass}
       aria-label={label}
-      disabled={disabled}
       onClick={onClick}
     >
       {children}
@@ -86,49 +79,46 @@ export default function Carousel({
     rtl: false,
   });
 
+  const dragData = useRef(null);
+  const suppressClickUntil = useRef(0);
+
   const items = Children.toArray(children);
   const itemCount = items.length;
+
   const isPackages = variant === "packages";
+  const isReviews = variant === "reviews";
+  const hasArrows = isPackages || isReviews;
+  const isLoop = hasArrows;
 
   const [centeredIndex, setCenteredIndex] = useState(1);
-  const [leftmostIndex, setLeftmostIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   const [position, setPosition] = useState({
     current: 0,
     last: 0,
   });
 
+  // Measure and synchronize carousel
   useEffect(() => {
     const element = track.current;
 
     if (!element) return;
 
     function syncPosition() {
+      // Detect centered package
       if (isPackages) {
         const trackRect = element.getBoundingClientRect();
 
-        // Find center package
         const trackCenter =
           trackRect.left + trackRect.width / 2;
 
         let centerIndex = 0;
         let minDistance = Infinity;
 
-        // Find leftmost visible package
-        const viewportLeft =
-          trackRect.left + element.clientLeft;
-
-        const viewportRight =
-          viewportLeft + element.clientWidth;
-
-        let leftIndex = 0;
-        let leftPosition = Infinity;
-
         Array.from(element.children).forEach(
           (child, index) => {
             const rect = child.getBoundingClientRect();
 
-            // Center detection
             const cardCenter =
               rect.left + rect.width / 2;
 
@@ -140,24 +130,17 @@ export default function Carousel({
               minDistance = distance;
               centerIndex = index;
             }
-
-            // Leftmost visible card detection
-            const isVisible =
-              rect.right > viewportLeft &&
-              rect.left < viewportRight;
-
-            if (isVisible && rect.left < leftPosition) {
-              leftPosition = rect.left;
-              leftIndex = index;
-            }
           }
         );
 
-        setCenteredIndex(centerIndex);
-        setLeftmostIndex(leftIndex);
+        setCenteredIndex((previous) =>
+          previous === centerIndex
+            ? previous
+            : centerIndex
+        );
       }
 
-      // Original carousel position logic
+      // Synchronize dots
       const { points, rtl } = scrollData.current;
       const last = points.length - 1;
 
@@ -214,18 +197,22 @@ export default function Carousel({
     };
   }, [itemCount, variant, isPackages]);
 
-  // Original navigation: no looping
+  // Infinite navigation for both sections
   function go(index) {
     const element = track.current;
 
     if (!element) return;
 
     const { points, rtl } = scrollData.current;
+    const count = points.length;
 
-    const target = Math.max(
-      0,
-      Math.min(points.length - 1, index)
-    );
+    if (count <= 1) return;
+
+    const isWrapping = index < 0 || index >= count;
+
+    const target = isLoop
+      ? ((index % count) + count) % count
+      : Math.max(0, Math.min(count - 1, index));
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -233,8 +220,164 @@ export default function Carousel({
 
     element.scrollTo({
       left: rtl ? -points[target] : points[target],
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior:
+        reduceMotion || (isLoop && isWrapping)
+          ? "auto"
+          : "smooth",
     });
+  }
+
+  // Start mouse drag
+  function handlePointerDown(event) {
+    if (
+      event.pointerType !== "mouse" ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    if (
+      event.target.closest?.(
+        "button, a, input, textarea, select, summary, [data-no-drag]"
+      )
+    ) {
+      return;
+    }
+
+    const element = track.current;
+
+    if (!element) return;
+
+    const { rtl } = scrollData.current;
+
+    const startOffset = rtl
+      ? -element.scrollLeft
+      : element.scrollLeft;
+
+    dragData.current = {
+      startX: event.clientX,
+      startOffset,
+      moved: false,
+    };
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  // Move carousel with mouse
+  function handlePointerMove(event) {
+    const drag = dragData.current;
+    const element = track.current;
+
+    if (!drag || !element) return;
+
+    const distance = event.clientX - drag.startX;
+
+    if (!drag.moved && Math.abs(distance) < 4) {
+      return;
+    }
+
+    drag.moved = true;
+
+    event.preventDefault();
+    setIsDragging(true);
+
+    const max = Math.max(
+      0,
+      element.scrollWidth - element.clientWidth
+    );
+
+    const rawTarget = drag.startOffset - distance;
+
+    const target = Math.max(
+      0,
+      Math.min(max, rawTarget)
+    );
+
+    const { rtl } = scrollData.current;
+
+    element.scrollLeft = rtl ? -target : target;
+  }
+
+  // Finish dragging
+  function handlePointerUp(event) {
+    const drag = dragData.current;
+    const element = track.current;
+
+    if (!drag || !element) return;
+
+    if (drag.moved) {
+      suppressClickUntil.current = Date.now() + 350;
+
+      const { points, rtl } = scrollData.current;
+
+      const max = points[points.length - 1];
+
+      const distance = event.clientX - drag.startX;
+
+      const rawTarget = drag.startOffset - distance;
+
+      const currentOffset = rtl
+        ? -element.scrollLeft
+        : element.scrollLeft;
+
+      let target = points[0];
+      let wrapped = false;
+
+      // Wrap when dragging beyond either end
+      if (isLoop && rawTarget > max + 30) {
+        target = points[0];
+        wrapped = true;
+      } else if (isLoop && rawTarget < -30) {
+        target = points[points.length - 1];
+        wrapped = true;
+      } else {
+        let closest = Infinity;
+
+        points.forEach((point) => {
+          const distance = Math.abs(
+            point - currentOffset
+          );
+
+          if (distance < closest) {
+            closest = distance;
+            target = point;
+          }
+        });
+      }
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      element.scrollTo({
+        left: rtl ? -target : target,
+        behavior:
+          reduceMotion || wrapped ? "auto" : "smooth",
+      });
+    }
+
+    if (
+      event.currentTarget.hasPointerCapture(event.pointerId)
+    ) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    dragData.current = null;
+    setIsDragging(false);
+  }
+
+  function handlePointerCancel() {
+    dragData.current = null;
+    setIsDragging(false);
+  }
+
+  // Prevent accidental clicks after dragging
+  function handleClickCapture(event) {
+    if (Date.now() < suppressClickUntil.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickUntil.current = 0;
+    }
   }
 
   return (
@@ -243,16 +386,22 @@ export default function Carousel({
       role="group"
       aria-label={label}
     >
-      <div
-        className={`relative min-w-0 ${
-          isPackages ? "min-[721px]:px-[42px]" : ""
-        }`}
-      >
+      <div className="relative min-w-0">
+
         {/* Carousel Track */}
         <div
           ref={track}
           tabIndex={0}
           aria-label="اسحب للتنقل"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onClickCapture={handleClickCapture}
+          onDragStart={(event) => event.preventDefault()}
+          style={{
+            scrollBehavior: isDragging ? "auto" : undefined,
+          }}
           className={`
             flex min-w-0 snap-x snap-mandatory
             gap-3 overflow-x-auto scroll-smooth
@@ -263,6 +412,12 @@ export default function Carousel({
             [touch-action:pan-x_pan-y]
             min-[601px]:gap-[18px]
             motion-reduce:scroll-auto
+
+            ${
+              isDragging
+                ? "cursor-grabbing select-none"
+                : "cursor-grab"
+            }
 
             ${
               isPackages
@@ -285,47 +440,69 @@ export default function Carousel({
                     ? "min-[951px]:basis-[calc((100%_-_36px)/3)]"
                     : ""
                 }
+
+                ${
+                  isReviews
+                    ? "min-[1024px]:basis-[calc((100%_-_54px)/4)]"
+                    : ""
+                }
               `}
             >
-             {isPackages
-  ? cloneElement(item, {
-      isCentered: centeredIndex === index,
-    })
-  : item}
+              {isPackages
+                ? cloneElement(item, {
+                    isCentered: centeredIndex === index,
+                  })
+                : item}
             </div>
           ))}
         </div>
-
-        {/* Navigation Arrows */}
-        {isPackages && position.last > 0 && (
-          <>
-            <CarouselArrow
-              side="right-0"
-              label="الخدمة السابقة"
-              disabled={position.current === 0}
-              onClick={() => go(position.current - 1)}
-            >
-              →
-            </CarouselArrow>
-
-            <CarouselArrow
-              side="left-0"
-              label="الخدمة التالية"
-              disabled={position.current === position.last}
-              onClick={() => go(position.current + 1)}
-            >
-              ←
-            </CarouselArrow>
-          </>
-        )}
       </div>
 
-      <CarouselDots
-        count={position.last + 1}
-        current={position.current}
-        onChange={go}
-        label="مواضع السلايدر"
-      />
+      {/* Arrows + Center Dots for BOTH sections */}
+      {hasArrows && (
+        <div
+          dir="rtl"
+          className="mt-5 flex items-center justify-center gap-4"
+        >
+          {/* Right Arrow */}
+          <CarouselArrow
+            label={isReviews ? "الرأي السابق" : "الخدمة السابقة"}
+            onClick={() => go(position.current - 1)}
+          >
+            →
+          </CarouselArrow>
+
+          {/* Center Dots */}
+          <CarouselDots
+            count={position.last + 1}
+            current={position.current}
+            onChange={go}
+            label={
+              isReviews
+                ? "مواضع آراء الزبائن"
+                : "مواضع باقات الغسيل"
+            }
+          />
+
+          {/* Left Arrow */}
+          <CarouselArrow
+            label={isReviews ? "الرأي التالي" : "الخدمة التالية"}
+            onClick={() => go(position.current + 1)}
+          >
+            ←
+          </CarouselArrow>
+        </div>
+      )}
+
+      {/* Default carousel dots */}
+      {!hasArrows && (
+        <CarouselDots
+          count={position.last + 1}
+          current={position.current}
+          onChange={go}
+          label="مواضع السلايدر"
+        />
+      )}
     </div>
   );
 }

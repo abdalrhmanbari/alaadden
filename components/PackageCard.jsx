@@ -11,9 +11,30 @@ export default function PackageCard({
   isCentered = false,
 }) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const image = `/img/${plan.image || plan.id}.webp`;
   const isPopular = Boolean(plan.isPopular);
+
+  // Detect desktop screen
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 951px)");
+
+    const update = () => setIsDesktop(media.matches);
+
+    update();
+
+    media.addEventListener("change", update);
+
+    return () => {
+      media.removeEventListener("change", update);
+    };
+  }, []);
+
+  // Active package:
+  // Mobile/tablet = Popular package
+  // Desktop = Centered package
+  const isActive = isDesktop ? isCentered : isPopular;
 
   // Close popup with Escape and prevent background scrolling
   useEffect(() => {
@@ -63,6 +84,7 @@ export default function PackageCard({
           }
         `}
       >
+        {/* Popular Badge */}
         {isPopular && (
           <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-5 py-1.5 text-xs font-extrabold text-white shadow-md">
             ★ الأكثر طلباً
@@ -83,6 +105,8 @@ export default function PackageCard({
         </div>
 
         <div className="flex flex-1 flex-col p-4 min-[721px]:p-5">
+
+          {/* Package Name */}
           <h3 className="text-center text-xl font-extrabold">
             {plan.name}
           </h3>
@@ -90,15 +114,20 @@ export default function PackageCard({
           {/* Price */}
           <div className="my-2 flex items-baseline justify-center gap-2 text-center">
             <strong
-              className="text-[32px] font-extrabold text-brand"
+              className="inline-flex items-baseline gap-1 text-[32px] font-extrabold text-brand"
               dir="ltr"
             >
-              ${plan.price}
+              <span className="text-sm font-bold">ل.س</span>
+              <span>{plan.price}</span>
             </strong>
 
             {plan.old && (
-              <del className="text-sm text-slate-500" dir="ltr">
-                ${plan.old}
+              <del
+                className="inline-flex items-baseline gap-1 text-sm text-slate-500"
+                dir="ltr"
+              >
+                <span className="text-[10px]">ل.س</span>
+                <span>{plan.old}</span>
               </del>
             )}
           </div>
@@ -116,33 +145,31 @@ export default function PackageCard({
           </ul>
 
           {/* Open Services Popup */}
+          <button
+            type="button"
+            onClick={() => setIsServicesOpen(true)}
+            className="mb-5 inline-flex items-center gap-2 text-right font-bold text-brand transition hover:opacity-75"
+          >
+            عرض كل الخدمات
 
-<button
-  type="button"
-  onClick={() => setIsServicesOpen(true)}
-  className="mb-5 inline-flex items-center gap-2 text-right font-bold text-brand transition hover:opacity-75"
->
-  عرض كل الخدمات
-
-  <svg
-    className="size-4"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-</button>
-
+            <svg
+              className="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
 
           {/* Booking Button */}
           {!plan.example && (
             <Button
-              variant={isCentered ? "primary" : "outline"}
+              variant={isActive ? "primary" : "outline"}
               shape="rounded"
               className="mt-auto"
               href="#booking"
@@ -182,6 +209,7 @@ export default function PackageCard({
                 animate-in fade-in zoom-in-95 duration-200
               "
             >
+
               {/* LEFT: Image */}
               <div className="relative min-h-0 overflow-hidden bg-slate-100">
                 <img
@@ -196,13 +224,14 @@ export default function PackageCard({
                 dir="rtl"
                 className="relative flex min-h-0 flex-col p-5 sm:p-7"
               >
+
                 {/* Close Button */}
                 <button
                   type="button"
                   onClick={() => setIsServicesOpen(false)}
                   aria-label="إغلاق"
                   className="
-                    absolute right-5 top-5 z-20
+                    absolute left-5 top-5 z-20
                     flex size-9 items-center justify-center
                     rounded-full bg-slate-100
                     text-xl text-slate-600
@@ -213,7 +242,7 @@ export default function PackageCard({
                 </button>
 
                 {/* Header */}
-                <div className="mb-5 shrink-0 pe-10 mt-10">
+                <div className="mb-5 mt-10 shrink-0 pe-10">
                   <h2
                     id={`package-${plan.id}-title`}
                     className="text-2xl font-extrabold text-slate-900"
@@ -223,18 +252,20 @@ export default function PackageCard({
 
                   <div className="mt-2 flex items-baseline gap-2">
                     <strong
-                      className="text-3xl font-extrabold text-brand"
+                      className="inline-flex items-baseline gap-1 text-3xl font-extrabold text-brand"
                       dir="ltr"
                     >
-                      ${plan.price}
+                      <span className="text-sm font-bold">ل.س</span>
+                      <span>{plan.price}</span>
                     </strong>
 
                     {plan.old && (
                       <del
-                        className="text-sm text-slate-400"
+                        className="inline-flex items-baseline gap-1 text-sm text-slate-400"
                         dir="ltr"
                       >
-                        ${plan.old}
+                        <span className="text-[10px]">ل.س</span>
+                        <span>{plan.old}</span>
                       </del>
                     )}
                   </div>
@@ -253,17 +284,19 @@ export default function PackageCard({
                   </h3>
 
                   <ul className="space-y-4">
-                    {plan.services.map((service, index) => (
+                    {plan.services.map((service) => (
                       <li
                         key={service}
                         className="flex items-start gap-3 text-[15px] leading-7 text-slate-700"
                       >
-                        <span className="
-                          mt-1 flex size-6 shrink-0
-                          items-center justify-center
-                          rounded-full bg-blue-50
-                          text-sm font-bold text-brand
-                        ">
+                        <span
+                          className="
+                            mt-1 flex size-6 shrink-0
+                            items-center justify-center
+                            rounded-full bg-blue-50
+                            text-sm font-bold text-brand
+                          "
+                        >
                           ✓
                         </span>
 
@@ -273,11 +306,11 @@ export default function PackageCard({
                   </ul>
                 </div>
 
-                {/* Booking Button */}
+                {/* Modal Booking Button */}
                 {!plan.example && (
                   <div className="mt-5 shrink-0 border-t border-line pt-4">
                     <Button
-                      variant={isCentered ? "primary" : "outline"}
+                      variant={isActive ? "primary" : "outline"}
                       shape="rounded"
                       className="w-full"
                       href="#booking"

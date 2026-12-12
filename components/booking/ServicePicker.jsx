@@ -18,10 +18,9 @@ export default function ServicePicker({ value, onChange }) {
         if (event.key === "Escape") setOpen(false);
       }}
     >
-      <button
-        type="button"
-        className="flex min-h-[54px] w-full items-center justify-between gap-2.5 rounded-[14px] border border-[#a9bed3] bg-linear-to-b from-white to-[#f8fbff] px-3.5 py-2.5 text-right font-normal text-ink transition hover:border-brand hover:shadow-[0_0_0_4px_#0869ce14] focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_#0869ce14]"
-        aria-haspopup="listbox"
+     <button
+  type="button"
+  className="flex min-h-[54px] w-full items-center justify-between gap-2.5 rounded-[14px] border border-[#a9bed3] bg-linear-to-b from-white to-[#f8fbff] px-3.5 py-2.5 text-right text-base  font-normal text-ink transition hover:border-brand hover:shadow-[0_0_0_4px_#0869ce14] focus-visible:border-brand focus-visible:shadow-[0_0_0_4px_#0869ce14]"        aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls="booking-service-options"
         onClick={() => setOpen((currentOpen) => !currentOpen)}
