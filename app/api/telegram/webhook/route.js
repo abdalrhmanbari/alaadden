@@ -1,3 +1,8 @@
+import {
+  handleAdminMessage,
+  handleAdminCallback,
+} from "../../../../lib/telegram-admin";
+
 import { createClient } from "@supabase/supabase-js";
 import { timingSafeEqual } from "node:crypto";
 
@@ -29,6 +34,11 @@ export async function POST(request) {
   }
 
   const update = await request.json().catch(() => null);
+  if (update?.message) {
+    await handleAdminMessage(update.message);
+    return Response.json({ ok: true });
+  }
+
   const callback = update?.callback_query;
 
   if (!callback) {
@@ -51,6 +61,11 @@ export async function POST(request) {
     callback.message?.chat?.type !== "private"
   ) {
     await answer("غير مصرّح لك بتنفيذ هذا الإجراء.");
+    return Response.json({ ok: true });
+  }
+
+  if (callback.data?.startsWith("admin:")) {
+    await handleAdminCallback(callback);
     return Response.json({ ok: true });
   }
 
