@@ -1,6 +1,9 @@
 export const packages = [
   {
     id: "full-detail",
+    durationMin: 240,
+    durationMinutes: 300,
+    durationLabel: "4 - 5 ساعات",
     name: "VIP علاء الدين",
     emoji: "👑",
     subtitle: "الغسيل العميق، البخار، والتلميع الملكي الشامل",
@@ -39,6 +42,9 @@ export const packages = [
 
   {
     id: "complete",
+    durationMin: 180,
+    durationMinutes: 180,
+    durationLabel: "3 ساعات",
     name: "علاء الدين الذهبية",
     emoji: "🔥",
     subtitle: "برا مي وفوم وواكس + جوا كلو بالبخار والتلميع",
@@ -75,6 +81,9 @@ export const packages = [
 
   {
     id: "interior",
+    durationMin: 120,
+    durationMinutes: 120,
+    durationLabel: "ساعتان",
     name: "لمسة سحرية",
     emoji: "🛋️✨",
     subtitle: "الباقة الداخلية بالبخار والتلميع الكامل",
@@ -102,6 +111,9 @@ export const packages = [
 
   {
     id: "exterior",
+    durationMin: 60,
+    durationMinutes: 90,
+    durationLabel: "ساعة - ساعة ونصف",
     name: "بريق الخارج",
     emoji: "💦✨",
     subtitle: "الباقة الخارجية الشاملة مع الواكس",

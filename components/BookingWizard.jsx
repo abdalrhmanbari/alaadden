@@ -64,6 +64,8 @@ export default function BookingWizard() {
 
             {step === 1 && (
               <BookingLocationFields
+                selected={selected}
+                setField={setField}
                 fields={fields}
                 bind={bind}
                 locating={locating}

@@ -54,7 +54,7 @@ export default function useBookingWizard() {
   function useCurrentLocation() {
     setError("");
     if (!navigator.geolocation) {
-      setError("متصفحك لا يدعم تحديد الموقع. قم بأختيار إدخال العنوان يدوياً.");
+      setError("متصفحك لا يدعم تحديد الموقع. يرجى اختيار إدخال العنوان يدوياً.");
       return;
     }
 
@@ -92,11 +92,11 @@ export default function useBookingWizard() {
           longitude: null,
         }));
         if (geoError.code === 1) {
-          setError("إذن الوصول للموقع مرفوض. اسمح للمتصفح باستخدام موقعك أو قم بأختيار الإدخال اليدوي.");
+          setError("إذن الوصول للموقع مرفوض. اسمح للمتصفح باستخدام موقعك أو يرجى اختيار الإدخال اليدوي.");
         } else if (geoError.code === 2) {
-          setError("تعذّر تحديد موقعك حالياً. حاول مرة أخرى أو قم بأدخال العنوان يدوياً.");
+          setError("تعذّر تحديد موقعك حالياً. حاول مرة أخرى أو يرجى إدخال العنوان يدوياً.");
         } else {
-          setError("استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو قم بأدخال العنوان يدوياً.");
+          setError("استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو يرجى إدخال العنوان يدوياً.");
         }
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
@@ -136,7 +136,7 @@ export default function useBookingWizard() {
 
     if (!fields.car.trim()) {
       setStep(0);
-      setError("اختار نوع السيارة أو اكتب اسمها.");
+      setError("يرجى اختيار نوع السيارة أو إدخال اسمها.");
       return;
     }
 
@@ -149,7 +149,7 @@ export default function useBookingWizard() {
       return;
     }
 
-    const date = new Date(`${fields.date}T${fields.time}`);
+    const date = new Date(`${fields.date}T${fields.time}+03:00`);
     const hasCurrentLocation =
       fields.locationMode === "current" &&
       Number.isFinite(fields.latitude) &&
@@ -162,7 +162,7 @@ export default function useBookingWizard() {
       !(date.getTime() > Date.now())
     ) {
       setStep(1);
-      setError("حدد موقعك الحالي أو أدخل العنوان يدوياً، واختار موعداً بالمستقبل.");
+      setError("حدّد موقعك الحالي أو أدخل العنوان يدوياً، واختر موعداً مستقبلياً.");
       return;
     }
 
@@ -180,6 +180,32 @@ export default function useBookingWizard() {
     setError("");
 
     try {
+      const params = new URLSearchParams({
+        date: fields.date,
+        plan: selected,
+      });
+
+      const availabilityResponse = await fetch(
+        `/api/availability?${params}`,
+        { cache: "no-store" }
+      );
+
+      const availability = await availabilityResponse.json();
+
+      if (!availabilityResponse.ok) {
+        setError("تعذّر التحقق من الموعد. يرجى المحاولة مرة أخرى.");
+        return;
+      }
+
+      if (!availability.slots?.some(
+        (item) => item.slot === fields.time && item.available
+      )) {
+        setField("time", "");
+        setStep(1);
+        setError("هذا الموعد لم يعد متاحاً. يرجى اختيار موعد آخر.");
+        return;
+      }
+
       const result = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -219,8 +245,9 @@ export default function useBookingWizard() {
 
   const summary = [
     ["الاسم", fields.name],
-    ["الموبايل", fields.phone],
-    ["الباقة", `${plan.name} · $${plan.price}`],
+    ["رقم الهاتف", fields.phone],
+    ["الباقة", `${plan.name} · ${plan.price} ل.س`],
+    ["مدة الخدمة التقريبية", plan.durationLabel || ""],
     ["نوع السيارة", fields.car],
     [
       "الموقع",
@@ -231,7 +258,7 @@ export default function useBookingWizard() {
     [
       "الموعد",
       fields.date &&
-        new Date(`${fields.date}T${fields.time}`).toLocaleString("ar"),
+        new Date(`${fields.date}T${fields.time}+03:00`).toLocaleString("ar-SY", { timeZone: "Asia/Damascus", calendar: "gregory" }),
     ],
   ];
 

@@ -52,7 +52,7 @@ export async function POST(request) {
     Date.parse(date) <= Date.now()
   ) {
     return Response.json(
-      { error: "تأكّد من بيانات الحجز وحدد موقعك أو أدخل العنوان واختار موعداً بالمستقبل." },
+      { error: "تأكّد من بيانات الحجز وحدد موقعك أو أدخل العنوان واختر موعداً مستقبلياً." },
       { status: 400 },
     );
   }
@@ -81,6 +81,8 @@ export async function POST(request) {
       package_id: plan.id,
       package_name: plan.name,
       price: plan.price,
+      duration_minutes: plan.durationMinutes,
+      duration_label: plan.durationLabel,
       currency: process.env.BOOKING_CURRENCY || "USD",
       location_mode: mode,
       location: mode === "current" ? "موقعي الحالي" : location.trim(),
@@ -98,10 +100,41 @@ export async function POST(request) {
       .insert(booking);
 
     if (error) {
+      if (error.code === "23P01") {
+        return Response.json(
+          {
+            error: "هذا الموعد محجوز، يرجى اختيار موعد آخر."
+          },
+          { status: 409 }
+        );
+      }
+
+      if (error.message?.includes("OUTSIDE_WORKING_HOURS")) {
+        return Response.json(
+          {
+            error: "ساعات العمل من الثامنة صباحاً حتى الثامنة مساءً. يرجى اختيار موعد يتناسب مع مدة الخدمة."
+          },
+          { status: 400 }
+        );
+      }
+
+      if (error.message?.includes("PAST_APPOINTMENT")) {
+        return Response.json(
+          { error: "يرجى اختيار موعد بالمستقبل." },
+          { status: 400 }
+        );
+      }
+
+      if (error.message?.includes("INVALID_PACKAGE")) {
+        return Response.json(
+          { error: "الباقة المختارة غير صالحة." },
+          { status: 400 }
+        );
+      }
       console.error("Booking insert failed:", error.code);
 
       return Response.json(
-        { error: "تعذّر حفظ الحجز. حاول مرة تانية." },
+        { error: "تعذّر حفظ الحجز. يرجى المحاولة مرة أخرى." },
         { status: 503 }
       );
     }

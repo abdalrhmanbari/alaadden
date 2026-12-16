@@ -1,8 +1,11 @@
+import AvailableSlots from "./AvailableSlots";
 import { inputClass, labelClass, localToday } from "./constants";
 import LocationChoiceIcon from "./LocationChoiceIcon";
 
 export default function BookingLocationFields({
   fields,
+  selected,
+  setField,
   bind,
   locating,
   useCurrentLocation,
@@ -10,7 +13,7 @@ export default function BookingLocationFields({
 }) {
   return (
               <div className="grid grid-cols-1 gap-[clamp(10px,2.5vw,32px)] sm:grid-cols-2">
-                <div>
+                <div className="col-span-full">
                   <span className={labelClass}>التاريخ والوقت</span>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     <input
@@ -20,20 +23,27 @@ export default function BookingLocationFields({
                       min={localToday()}
                       required
                       {...bind("date")}
+                      onChange={(event) => {
+                        setField("date", event.target.value);
+                        setField("time", "");
+                      }}
                     />
-                    <input
-                      className={`${inputClass} w-auto flex-[1_1_125px]`}
-                      type="time"
-                      aria-label="الوقت"
-                      required
-                      {...bind("time")}
-                    />
+                    
                   </div>
                 </div>
 
-                <div className="col-span-full mt-0.5 flex min-w-0 flex-col gap-3">
+                <div className="col-span-full">
+  <AvailableSlots
+    date={fields.date}
+    plan={selected}
+    value={fields.time}
+    onChange={(time) => setField("time", time)}
+  />
+</div>
+
+<div className="col-span-full mt-0.5 flex min-w-0 flex-col gap-3">
                   <strong className="text-[clamp(16px,1.8vw,21px)] font-extrabold">
-                    وين بدك نوصلك؟
+                    أين ترغب في تقديم الخدمة؟
                   </strong>
 
                   <div
@@ -55,7 +65,7 @@ export default function BookingLocationFields({
                       <LocationChoiceIcon />
                       <span className="flex min-w-0 flex-col gap-0.5">
                         <strong className="text-[15px] font-extrabold">
-                          {locating ? "عم نحدد موقعك…" : "استخدم موقعي الحالي"}
+                          {locating ? "جارٍ تحديد موقعك…" : "استخدم موقعي الحالي"}
                         </strong>
                         <small className="text-xs font-medium text-[#647b93]">
                           تحديد تلقائي عبر GPS
@@ -91,7 +101,7 @@ export default function BookingLocationFields({
                       aria-live="polite"
                     >
                       {locating ? (
-                        <span>يرجى الانتظار، عم نحدد موقعك…</span>
+                        <span>يرجى الانتظار، جارٍ تحديد موقعك…</span>
                       ) : Number.isFinite(fields.latitude) &&
                         Number.isFinite(fields.longitude) ? (
                         <>
@@ -109,7 +119,7 @@ export default function BookingLocationFields({
                           </small>
                         </>
                       ) : (
-                        <span>اضغط على الخيار مرة تانية لتحديد موقعك.</span>
+                        <span>اضغط على الخيار مرة أخرى لتحديد موقعك.</span>
                       )}
                     </div>
                   )}

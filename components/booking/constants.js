@@ -16,9 +16,16 @@ export const inputClass =
 export const labelClass = "block text-[clamp(14px,1.65vw,20px)] font-extrabold";
 
 export function localToday() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Damascus",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const get = (type) =>
+    parts.find((part) => part.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
 }
 

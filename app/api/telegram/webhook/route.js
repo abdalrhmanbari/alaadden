@@ -108,6 +108,13 @@ export async function POST(request) {
           .maybeSingle();
 
       if (updateError) {
+        if (updateError.code === "23P01") {
+          await answer(
+            "هذا الموعد محجوز. لا يمكن تأكيد الحجز."
+          );
+
+          return Response.json({ ok: true });
+        }
         await answer("تعذر تحديث الحجز");
         return Response.json({ ok: true });
       }

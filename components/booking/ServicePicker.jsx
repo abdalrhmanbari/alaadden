@@ -26,7 +26,7 @@ export default function ServicePicker({ value, onChange }) {
         onClick={() => setOpen((currentOpen) => !currentOpen)}
       >
         <span className="min-w-0 truncate font-normal">
-          {current?.name || "اختر الخدمة"}
+          {current ? `${current.name} · ${current.durationLabel || ""}` : "اختر الخدمة"}
         </span>
 
         <ChevronDown open={open} />
@@ -48,6 +48,11 @@ export default function ServicePicker({ value, onChange }) {
                   {item.name}
                 </span>
 
+                {item.durationLabel && (
+  <small className="text-xs font-bold text-brand">
+    المدة: {item.durationLabel}
+  </small>
+)}
                 {item.services?.length > 0 && (
                   <small className="max-w-full truncate text-[11px] font-medium text-[#6a8199]">
                     {item.services.slice(0, 2).join(" · ")}
