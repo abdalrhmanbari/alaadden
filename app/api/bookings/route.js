@@ -1,5 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { sendBookingNotification } from "../../../lib/telegram";
+import { createClient } from "@supabase/supabase-js";
+
 import { randomUUID } from "node:crypto";
 import { packages } from "../../packages";
 
@@ -56,43 +57,63 @@ export async function POST(request) {
     );
   }
 
+
   const id = randomUUID();
-  const dir =
-    process.env.BOOKINGS_DIR || path.join(process.cwd(), "data", "bookings");
-  const booking = {
-    id,
-    name: name.trim(),
-    plan: plan.id,
-    priceUSD: plan.price,
-    car: car.trim(),
-    locationMode: mode,
-    location: mode === "current" ? "موقعي الحالي" : location.trim(),
-    ...(mode === "current"
-      ? {
-          locationCoordinates: {
-            latitude: Number(latitude.toFixed(6)),
-            longitude: Number(longitude.toFixed(6)),
-          },
-          locationMapUrl: `https://www.google.com/maps?q=${latitude},${longitude}`,
-        }
-      : {}),
-    phone,
-    date: new Date(date).toISOString(),
-    createdAt: new Date().toISOString(),
-  };
 
   try {
-    await mkdir(dir, { recursive: true, mode: 0o700 });
-    await writeFile(path.join(dir, id + ".json"), JSON.stringify(booking), {
-      flag: "wx",
-      mode: 0o600,
-    });
+    const supabase = createClient(
+      process.env.SUPABASE_URL,
+      process.env.SUPABASE_SECRET_KEY,
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+          detectSessionInUrl: false,
+        },
+      }
+    );
+
+    const booking = {
+      id,
+      name: name.trim(),
+      phone,
+      car: car.trim(),
+      package_id: plan.id,
+      package_name: plan.name,
+      price: plan.price,
+      currency: process.env.BOOKING_CURRENCY || "USD",
+      location_mode: mode,
+      location: mode === "current" ? "موقعي الحالي" : location.trim(),
+      latitude: mode === "current" ? latitude : null,
+      longitude: mode === "current" ? longitude : null,
+      map_url: mode === "current"
+        ? `https://www.google.com/maps?q=${latitude},${longitude}`
+        : null,
+      appointment_at: new Date(date).toISOString(),
+      status: "pending",
+    };
+
+    const { error } = await supabase
+      .from("bookings")
+      .insert(booking);
+
+    if (error) {
+      console.error("Booking insert failed:", error.code);
+
+      return Response.json(
+        { error: "تعذّر حفظ الحجز. حاول مرة تانية." },
+        { status: 503 }
+      );
+    }
+
+    await sendBookingNotification(booking);
+
+    return Response.json({ id }, { status: 201 });
+
   } catch {
     return Response.json(
-      { error: "تعذّر حفظ الطلب. جرّب مرة تانية." },
-      { status: 503 },
+      { error: "تعذّر الاتصال بنظام الحجز." },
+      { status: 503 }
     );
   }
-
-  return Response.json({ id }, { status: 201 });
 }
