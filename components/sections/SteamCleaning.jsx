@@ -76,7 +76,7 @@ export default function SteamCleaning() {
 
           <div className="relative overflow-hidden rounded-[1.5rem] shadow-xl">
             <img
-              src="/img/steam-cleaning.jpg"
+              src="/img/section-2.jpg"
               alt="تنظيف فرش السيارة الداخلي باستخدام البخار الجاف"
               loading="lazy"
               decoding="async"
