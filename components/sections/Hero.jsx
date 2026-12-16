@@ -1,68 +1,69 @@
 import Button from "../ui/Button";
-  import WhatsAppLink from "../WhatsAppLink";
+import WhatsAppLink from "../WhatsAppLink";
 
-  export default function Hero() {
-    return (
-      <section aria-labelledby="hero-heading">
-        <div className="relative isolate grid min-h-[clamp(27rem,42vw,40rem)] place-items-center overflow-hidden bg-[#edf5fa] max-[48rem]:min-h-[clamp(25rem,110vw,29rem)] max-[48rem]:items-start">
-          <img
-            className="absolute inset-0 size-full object-cover object-center max-[48rem]:inset-y-[22%] max-[48rem]:h-[78%] max-[48rem]:object-right"
-            src="/img/hero-bright.webp"
-            alt=""
-            fetchPriority="high"
-            width={1920}
-            height={1080}
-          />
-<div className="pointer-events-none absolute inset-0
-  bg-[radial-gradient(ellipse_at_center,#fff_0%,#fff9_40%,transparent_80%)]
-  max-[48rem]:bg-[linear-gradient(180deg,#fff_15%,#fffffff0_35%,#ffffffb3_55%,transparent_85%)]"
-/>
-          <div className="relative z-10 mx-auto max-w-[52rem] px-4 py-10 text-center max-[48rem]:pt-6">
-           
-<h1
-  id="hero-heading"
-  dir="rtl"
-  className="mx-auto max-w-[52rem] font-extrabold leading-[1.25]"
->
-  <span className="block text-balance text-[clamp(1.7rem,4.2vw,3.8rem)]">
-    وين ما بدك، وإيمت ما بدك
-  </span>
+const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
+const phone = /^[1-9][0-9]{6,14}$/.test(number ?? "")
+  ? `tel:+${number}`
+  : null;
 
-  <span className="mt-3 block text-balance text-[clamp(1.2rem,2.7vw,2.4rem)]">
-    بالوقت المناسب..
-    {" "}
-    <span className="font-black text-[#1675a9]">
-      اطلب وتمنّى!
-    </span>
-  </span>
+export default function Hero() {
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="w-full overflow-hidden bg-[#061a36]"
+    >
+      <h1 id="hero-heading" className="sr-only">
+        علاء الدين لغسيل السيارات المتنقل في دمشق وريف دمشق
+      </h1>
 
-  <span className="mx-auto mt-4 block max-w-[38rem] text-balance text-[clamp(1rem,1.8vw,1.5rem)] font-medium leading-[1.65]">
-    ونحن منوصّل فخامة الغسيل والتنظيف بالبخار لباب بيتك!
-  </span>
-</h1>
+      <div className="relative isolate mx-auto w-full max-w-[1080px]">
 
- 
+        <img
+          src="/img/photo_2026-12-16_20-05-47.jpg"
+          alt="علاء الدين - غسيل سيارات متنقل بالبخار والمياه والفوم"
+          width={1080}
+          height={720}
+          fetchPriority="high"
+          loading="eager"
+          className="block h-auto w-full object-contain"
+        />
 
-<div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-12">              <Button
-               href="#booking"
-              variant="primary"
-               > احجز الآن
+        {/* <div
+          dir="rtl"
+          className="absolute inset-x-0 bottom-[15%] z-10 flex items-center justify-center gap-2 px-2 sm:gap-4 sm:px-6"
+        >
+          <Button
+            href={phone ?? undefined}
+            disabled={!phone}
+            variant="primary"
+            size="form"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 2.1L7.7 10.2a16 16 0 0 0 6.1 6.1l1.3-1.3a2 2 0 0 1 2.1-.6l3.1.5a2 2 0 0 1 1.7 2Z" />
+            </svg>
+            اتصال مباشر
+          </Button>
+
+          <WhatsAppLink
+            fallback={
+              <Button variant="outline" disabled>
+                واتساب
               </Button>
-              <WhatsAppLink
-                fallback={
-                  <Button
-                    variant="outline"
-                    href="#packages"
-                  >
-                    شوف الباقات
-                  </Button>
-                }
-              />
-            </div>
-          </div>
-        </div>
+            }
+          />
+        </div> */}
 
-      </section>
-    );
-  }
-
+      </div>
+    </section>
+  );
+}
