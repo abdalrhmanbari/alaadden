@@ -1,6 +1,7 @@
 import {
   Header,
   Hero,
+  SteamCleaning,
   LocationService,
   Benefits,
   Reviews,
@@ -19,6 +20,7 @@ export default function Home() {
       <Header />
       <main id="home">
         <Hero />
+        <SteamCleaning />
         <div className="mx-auto w-full max-w-[1260px] px-[18px] min-[721px]:px-[5%]">
           <WashTypes />
           <PackageSection />
@@ -34,3 +36,4 @@ export default function Home() {
     </BookingProvider>
   );
 }
+

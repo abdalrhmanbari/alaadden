@@ -108,8 +108,21 @@ export default function PackageCard({
 
           {/* Package Name */}
           <h3 className="text-center text-xl font-extrabold">
-            {plan.name}
-          </h3>
+  {plan.name}
+  {plan.emoji && <span aria-hidden="true">{plan.emoji} </span>}
+</h3>
+
+{plan.subtitle && (
+  <p className="mt-2 text-center text-sm font-bold leading-6 text-brand">
+    {plan.subtitle}
+  </p>
+)}
+
+{plan.description && (
+  <p className="mt-3 mb-2 text-center text-sm leading-7 text-slate-600">
+    {plan.description}
+  </p>
+)}
 
           {/* Price */}
           <div className="my-2 flex items-baseline justify-center gap-2 text-center">
@@ -134,7 +147,7 @@ export default function PackageCard({
 
           {/* First Two Services */}
           <ul className="my-2 space-y-1.5">
-            {plan.services.slice(0, 2).map((service) => (
+            {plan.services.map((service) => (
               <li
                 className="before:me-2 before:text-brand before:content-['✓']"
                 key={service}
@@ -150,7 +163,7 @@ export default function PackageCard({
             onClick={() => setIsServicesOpen(true)}
             className="mb-5 inline-flex items-center gap-2 text-right font-bold text-brand transition hover:opacity-75"
           >
-            عرض كل الخدمات
+            عرض تفاصيل الباقة
 
             <svg
               className="size-4"
@@ -196,10 +209,10 @@ export default function PackageCard({
               onClick={(event) => event.stopPropagation()}
               className="
                 relative grid
-                h-[min(760px,90vh)]
+                h-[min(760px,90dvh)]
                 w-full max-w-5xl
                 grid-cols-1
-                grid-rows-[220px_minmax(0,1fr)]
+                grid-rows-[clamp(100px,24vh,180px)_minmax(0,1fr)]
                 overflow-hidden
                 rounded-[24px]
                 bg-white
@@ -242,7 +255,7 @@ export default function PackageCard({
                 </button>
 
                 {/* Header */}
-                <div className="mb-5 mt-10 shrink-0 pe-10">
+                <div className="mb-5 mt-1 shrink-0 pe-10">
                   <h2
                     id={`package-${plan.id}-title`}
                     className="text-2xl font-extrabold text-slate-900"
@@ -300,7 +313,17 @@ export default function PackageCard({
                           ✓
                         </span>
 
-                        <span>{service}</span>
+                        <div className="min-w-0 flex-1">
+  <h4 className="font-extrabold text-slate-900">
+    {service}
+  </h4>
+
+  {plan.serviceDetails?.[service] && (
+    <p className="mt-2 text-sm leading-[1.9] text-slate-600">
+      {plan.serviceDetails[service]}
+    </p>
+  )}
+</div>
                       </li>
                     ))}
                   </ul>
@@ -331,3 +354,4 @@ export default function PackageCard({
     </>
   );
 }
+

@@ -4,3 +4,5 @@ export { default as Benefits } from "./Benefits";
 export { default as Reviews } from "./Reviews";
 export { default as Footer } from "./Footer";
 export { default as LocationService } from "./LocationService";
+
+export { default as SteamCleaning } from './SteamCleaning';

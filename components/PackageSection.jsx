@@ -11,7 +11,7 @@ export default function PackageSection() {
   return (
     <section id="packages" className="my-14 min-[721px]:my-24">
       <h2 className="mb-10 text-center text-[clamp(26px,3vw,42px)] font-extrabold">
-        باقات <em>الغسيل</em>
+        اختر الباقة اللي <em>بتليق بسيارتك</em>
       </h2>
       <Carousel label="تصفّح باقات الغسيل" variant="packages">
         {packages.map((plan) => (
@@ -25,3 +25,4 @@ export default function PackageSection() {
     </section>
   );
 }
+
