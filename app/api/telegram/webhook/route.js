@@ -1,4 +1,9 @@
 import {
+  handleSettingsMessage,
+  handleSettingsCallback,
+} from "../../../../lib/telegram-settings";
+
+import {
   handleAdminMessage,
   handleAdminCallback,
 } from "../../../../lib/telegram-admin";
@@ -35,7 +40,7 @@ export async function POST(request) {
 
   const update = await request.json().catch(() => null);
   if (update?.message) {
-    await handleAdminMessage(update.message);
+    if (!(await handleSettingsMessage(update.message))) await handleAdminMessage(update.message);
     return Response.json({ ok: true });
   }
 
@@ -61,6 +66,11 @@ export async function POST(request) {
     callback.message?.chat?.type !== "private"
   ) {
     await answer("غير مصرّح لك بتنفيذ هذا الإجراء.");
+    return Response.json({ ok: true });
+  }
+
+  if (callback.data?.startsWith("settings:")) {
+    await handleSettingsCallback(callback);
     return Response.json({ ok: true });
   }
 

@@ -73,6 +73,20 @@ export async function POST(request) {
       }
     );
 
+    if (
+      data.expectedPrice !== undefined &&
+      (
+        typeof data.expectedPrice !== "number" ||
+        !Number.isFinite(data.expectedPrice) ||
+        data.expectedPrice <= 0
+      )
+    ) {
+      return Response.json(
+        { error: "السعر المحدد غير صالح." },
+        { status: 400 }
+      );
+    }
+
     const booking = {
       id,
       name: name.trim(),
@@ -80,7 +94,7 @@ export async function POST(request) {
       car: car.trim(),
       package_id: plan.id,
       package_name: plan.name,
-      price: plan.price,
+      price: data.expectedPrice ?? plan.price,
       duration_minutes: plan.durationMinutes,
       duration_label: plan.durationLabel,
       currency: process.env.BOOKING_CURRENCY || "USD",
@@ -100,6 +114,28 @@ export async function POST(request) {
       .insert(booking);
 
     if (error) {
+      const message = error.message || "";
+
+      if (message.includes("BOOKING_DISABLED")) {
+        return Response.json(
+          { error: "استقبال الحجوزات متوقف مؤقتاً." },
+          { status: 503 }
+        );
+      }
+
+      if (message.includes("PRICE_CHANGED")) {
+        return Response.json(
+          { error: "تم تحديث سعر الباقة. يرجى مراجعة السعر الجديد وإعادة إرسال الطلب." },
+          { status: 409 }
+        );
+      }
+
+      if (message.includes("CLOSED_PERIOD")) {
+        return Response.json(
+          { error: "الخدمة غير متاحة خلال الفترة المحددة. يرجى اختيار موعد آخر." },
+          { status: 409 }
+        );
+      }
       if (error.code === "23P01") {
         return Response.json(
           {
@@ -112,7 +148,7 @@ export async function POST(request) {
       if (error.message?.includes("OUTSIDE_WORKING_HOURS")) {
         return Response.json(
           {
-            error: "ساعات العمل من الثامنة صباحاً حتى الثامنة مساءً. يرجى اختيار موعد يتناسب مع مدة الخدمة."
+            error: "الموعد المحدد خارج ساعات العمل الحالية. يرجى اختيار موعد آخر."
           },
           { status: 400 }
         );

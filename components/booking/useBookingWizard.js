@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { packages } from "../../app/packages";
+import { useCatalog } from "../CatalogContext";
 import { useBooking } from "../BookingContext";
 import { initial, localToday } from "./constants";
 
 export default function useBookingWizard() {
+  const { packages } = useCatalog();
   const { selected, select, step, setStep } = useBooking();
   const [fields, setFields] = useState(initial);
   const [error, setError] = useState("");
@@ -224,6 +225,7 @@ export default function useBookingWizard() {
           phone,
           plan: selected,
           date: date.toISOString(),
+          expectedPrice: plan.price,
         }),
       });
 

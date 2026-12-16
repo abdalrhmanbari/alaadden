@@ -11,11 +11,13 @@ import Comparison from "../components/Comparison";
 import WhatsAppLink from "../components/WhatsAppLink";
 import BookingWizard from "../components/BookingWizard";
 import PackageSection from "../components/PackageSection";
+import { CatalogProvider, CatalogGate } from "../components/CatalogContext";
 import WashTypes from "../components/WashTypes";
 import { BookingProvider } from "../components/BookingContext";
 
 export default function Home() {
   return (
+    <CatalogProvider>
     <BookingProvider>
       <Header />
       <main id="home">
@@ -83,17 +85,18 @@ export default function Home() {
         <SteamCleaning />
         <div className="mx-auto w-full max-w-[1260px] px-[18px] min-[721px]:px-[5%]">
           <WashTypes />
-          <PackageSection />
+          <CatalogGate><PackageSection /></CatalogGate>
           <LocationService />
           <Benefits />
           <Comparison before="/img/before.webp" after="/img/after.webp" />
           <Reviews />
-          <BookingWizard />
+          <CatalogGate booking><BookingWizard /></CatalogGate>
         </div>
       </main>
       <Footer />
       <WhatsAppLink floating />
     </BookingProvider>
+    </CatalogProvider>
   );
 }
 

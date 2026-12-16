@@ -1,12 +1,13 @@
 "use client";
 
-import { packages } from "../app/packages";
+import { useCatalog } from "./CatalogContext";
 import { useBooking } from "./BookingContext";
 import Carousel from "./Carousel";
 import PackageCard from "./PackageCard";
 
 export default function PackageSection() {
   const { choosePackage } = useBooking();
+  const { packages } = useCatalog();
 
   return (
     <section id="packages" className="my-14 min-[721px]:my-24">

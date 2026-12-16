@@ -1,9 +1,10 @@
 
 import { useState } from "react";
-import { packages } from "../../app/packages";
+import { useCatalog } from "../CatalogContext";
 import { ChevronDown, PickerMenu, PickerOption } from "./PickerPrimitives";
 
 export default function ServicePicker({ value, onChange }) {
+  const { packages } = useCatalog();
   const [open, setOpen] = useState(false);
   const options = packages.filter((item) => !item.example);
   const current = options.find((item) => item.id === value);
