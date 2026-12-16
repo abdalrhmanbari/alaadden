@@ -16,7 +16,14 @@ export default function Hero() {
         علاء الدين لغسيل السيارات المتنقل في دمشق وريف دمشق
       </h1>
 
-      <div className="relative isolate mx-auto w-full max-w-[1080px]">
+      <div className="relative isolate mx-auto w-full overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden scale-110 bg-cover bg-center blur-2xl sm:block"
+          style={{
+            backgroundImage: "url('/img/photo_2026-12-16_20-05-47.jpg')",
+          }}
+        />
 
         <img
           src="/img/photo_2026-12-16_20-05-47.jpg"
@@ -25,7 +32,7 @@ export default function Hero() {
           height={720}
           fetchPriority="high"
           loading="eager"
-          className="block h-auto w-full object-contain"
+          className="mx-auto block h-auto w-full object-contain sm:max-h-[65svh] lg:max-h-[75svh]"
         />
 
         {/* <div
