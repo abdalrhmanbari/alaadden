@@ -10,7 +10,8 @@ export default function SteamCleaning() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:grid-cols-2 md:gap-14">
 
-        <div className="order-2 md:order-1">
+        {/* النص */}
+        <div className="order-1 md:order-1">
 
           <span className="mb-3 inline-block rounded-full bg-[#edf5fa] px-4 py-2 text-sm font-bold text-[#1675a9]">
             سرّ تميّزنا
@@ -70,7 +71,8 @@ export default function SteamCleaning() {
 
         </div>
 
-        <div className="relative order-1 md:order-2">
+        {/* الصورة */}
+        <div className="relative order-2 md:order-2">
 
           <div className="absolute -inset-2 rounded-[2rem] bg-[#edf5fa]" />
 
@@ -101,4 +103,3 @@ export default function SteamCleaning() {
     </section>
   );
 }
-
