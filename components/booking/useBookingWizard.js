@@ -92,11 +92,11 @@ export default function useBookingWizard() {
           longitude: null,
         }));
         if (geoError.code === 1) {
-          setError("إذن الوصول للموقع مرفوض. اسمح للمتصفح باستخدام موقعك أو يرجى اختيار الإدخال اليدوي.");
+          setError("تم رفض إذن الوصول إلى الموقع. يرجى السماح للمتصفح بتحديد موقعك أو إدخال العنوان يدوياً.");
         } else if (geoError.code === 2) {
-          setError("تعذّر تحديد موقعك حالياً. حاول مرة أخرى أو يرجى إدخال العنوان يدوياً.");
+          setError("تعذّر تحديد موقعك حالياً. يرجى المحاولة مرة أخرى أو إدخال العنوان يدوياً.");
         } else {
-          setError("استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى أو يرجى إدخال العنوان يدوياً.");
+          setError("استغرق تحديد الموقع وقتاً طويلاً. يرجى المحاولة مرة أخرى أو إدخال العنوان يدوياً.");
         }
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
@@ -130,7 +130,7 @@ export default function useBookingWizard() {
 
     if (!fields.name.trim() || !/^\+?[0-9]{7,15}$/.test(phone)) {
       setStep(0);
-      setError("أدخل الاسم ورقم موبايل صحيح.");
+      setError("يرجى إدخال الاسم ورقم هاتف صحيح.");
       return;
     }
 
@@ -237,7 +237,7 @@ export default function useBookingWizard() {
       setFields(initial);
       move(3);
     } catch {
-      setError("تعذّر الاتصال. حاول مرة أخرى.");
+      setError("تعذّر الاتصال. يرجى المحاولة مرة أخرى.");
     } finally {
       setBusy(false);
     }

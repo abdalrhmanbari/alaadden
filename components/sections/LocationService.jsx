@@ -43,7 +43,7 @@ export default function LocationService() {
         </span>
 
         <h2 className="mb-2 text-right text-[clamp(26px,3.2vw,38px)] font-extrabold leading-[1.45]">
-          وين سيارتك اليوم؟
+          أين توجد سيارتك اليوم؟
         </h2>
 
         <p className="mb-5 text-[15px] leading-8 text-[#4a637c] min-[721px]:text-base">

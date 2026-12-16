@@ -115,7 +115,7 @@ export default function BookingLocationFields({
                             معاينة الموقع على الخريطة
                           </a>
                           <small className="basis-full text-[11px] text-[#647b93]">
-                            سيتم إرسال دبوس موقعك مع طلب الحجز.
+                            سيتم إرسال إحداثيات موقعك مع طلب الحجز.
                           </small>
                         </>
                       ) : (
@@ -138,7 +138,7 @@ export default function BookingLocationFields({
                   )}
 
                   <p className="m-0 text-[11px] text-[#71859a]">
-                    موقعك يُستخدم لتحديد مكان الخدمة، ولا يُرسل إلا عند تأكيد الحجز.
+                    يُستخدم موقعك لتحديد مكان تقديم الخدمة، ولا يُرسل إلا عند إرسال طلب الحجز.
                   </p>
                 </div>
               </div>

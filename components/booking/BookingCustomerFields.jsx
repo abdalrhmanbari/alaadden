@@ -18,13 +18,13 @@ export default function BookingCustomerFields({ fields, bind, selected, select, 
                 </label>
 
                 <label className={labelClass}>
-                  رقم رقم الهاتف
+                  رقم الهاتف
                   <input
                     className={inputClass}
                     type="tel"
                     dir="ltr"
                     autoComplete="tel"
-                    placeholder="أدخل رقم رقم الهاتف"
+                    placeholder="أدخل رقم الهاتف"
                     required
                     maxLength={24}
                     {...bind("phone")}

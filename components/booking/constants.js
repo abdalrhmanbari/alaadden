@@ -1,4 +1,4 @@
-export const labels = ["معلومات الحجز", "الموعد والموقع", "مراجعة وتأكيد"];
+export const labels = ["معلومات الحجز", "الموعد والموقع", "مراجعة الطلب"];
 export const initial = {
   name: "",
   phone: "",

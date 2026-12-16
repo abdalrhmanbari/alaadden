@@ -116,7 +116,7 @@ className="m-0 min-h-[50px] w-full min-w-0 flex-1 border-0 bg-transparent p-0 te
             ))
           ) : (
             <p className="m-0 px-2.5 py-3.5 text-center text-[13px] text-[#6a8199]">
-              ما لقينا نوع سيارة مطابق. فيك تكتب نوع سيارتك وتكمل الحجز.
+              لم يتم العثور على نوع سيارة مطابق. يمكنك إدخال نوع سيارتك ومتابعة الحجز.
             </p>
           )}
         </PickerMenu>

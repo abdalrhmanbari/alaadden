@@ -15,7 +15,7 @@ const washTypes = [
   },
   {
     title: "الغسيل الداخلي والخارجي",
-    description: "عناية متكاملة بهيكل السيارة والمقصورة لتكون نظيفة من كل الجهات.",
+    description: "عناية متكاملة بهيكل السيارة والمقصورة لضمان نظافتها من جميع الجوانب.",
     image: "/img/wash-types/wash-full-service.webp",
     width: 900,
     height: 400,

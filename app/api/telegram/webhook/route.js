@@ -50,7 +50,7 @@ export async function POST(request) {
     String(callback.message?.chat?.id) !== adminId ||
     callback.message?.chat?.type !== "private"
   ) {
-    await answer("غير مصرح لك");
+    await answer("غير مصرّح لك بتنفيذ هذا الإجراء.");
     return Response.json({ ok: true });
   }
 
@@ -89,7 +89,7 @@ export async function POST(request) {
       .single();
 
     if (error || !current) {
-      await answer("تعذر العثور على الحجز");
+      await answer("تعذّر العثور على الحجز");
       return Response.json({ ok: true });
     }
 
@@ -115,7 +115,7 @@ export async function POST(request) {
 
           return Response.json({ ok: true });
         }
-        await answer("تعذر تحديث الحجز");
+        await answer("تعذّر تحديث الحجز");
         return Response.json({ ok: true });
       }
 
@@ -128,7 +128,7 @@ export async function POST(request) {
 
       await answer("تم تحديث حالة الحجز");
     } else {
-      await answer("الحجز بحالة مختلفة");
+      await answer("لا يمكن تنفيذ هذا الإجراء في حالة الحجز الحالية.");
     }
 
     await telegramRequest("editMessageText", {
@@ -141,7 +141,7 @@ export async function POST(request) {
     return Response.json({ ok: true });
   } catch {
     console.error("Telegram webhook failed");
-    await answer("حدث خطأ. حاول مجدداً");
+    await answer("حدث خطأ. يرجى المحاولة مرة أخرى.");
     return Response.json({ ok: true });
   }
 }

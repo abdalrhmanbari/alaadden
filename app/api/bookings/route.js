@@ -120,7 +120,7 @@ export async function POST(request) {
 
       if (error.message?.includes("PAST_APPOINTMENT")) {
         return Response.json(
-          { error: "يرجى اختيار موعد بالمستقبل." },
+          { error: "يرجى اختيار موعد مستقبلي." },
           { status: 400 }
         );
       }

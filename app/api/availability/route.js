@@ -57,7 +57,7 @@ export async function GET(request) {
       console.error("Availability error:", error.code);
 
       return Response.json(
-        { error: "تعذر تحميل المواعيد" },
+        { error: "تعذّر تحميل المواعيد" },
         { status: 503 }
       );
     }
@@ -72,7 +72,7 @@ export async function GET(request) {
     );
   } catch {
     return Response.json(
-      { error: "تعذر الاتصال" },
+      { error: "تعذّر الاتصال" },
       { status: 503 }
     );
   }

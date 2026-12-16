@@ -56,7 +56,7 @@ export default function Footer() {
       id="footer-cta-heading"
       className="text-lg font-extrabold leading-[1.6] text-[#17365b] sm:text-2xl"
     >
-      جاهز تعطي سيارتك العناية اللي بتستحقها؟
+      هل أنت مستعد لمنح سيارتك العناية التي تستحقها؟
     </h2>
 
     <p className="mt-2 text-[13px] leading-7 text-[#536981] sm:text-sm">
@@ -156,7 +156,7 @@ export default function Footer() {
             </h3>
 
             <p className="max-w-sm text-sm leading-7 text-[#536981]">
-              منوصلك لعندك لتعتني بسيارتك وين ما كنت، بخيارات غسيل تناسب احتياجك ووقتك.
+              نصلك أينما كنت لنعتني بسيارتك، مع خيارات غسيل تناسب احتياجاتك ووقتك.
             </p>
 
             <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#d7e8f7] bg-white/75 px-3 py-1.5 text-xs font-bold text-[#086BCB]">
