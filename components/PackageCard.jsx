@@ -74,7 +74,7 @@ export default function PackageCard({
           transition-all duration-200
           min-[951px]:duration-300
           motion-reduce:transition-none
-          max-[951px]:hover:-translate-y-1
+          max-[950px]:translate-y-0 max-[950px]:hover:translate-y-0 max-[950px]:active:translate-y-0
 
           ${
             isPopular
@@ -399,5 +399,6 @@ export default function PackageCard({
     </>
   );
 }
+
 
 
