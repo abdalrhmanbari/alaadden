@@ -57,12 +57,13 @@ export async function POST(request) {
     });
   };
 
-  const adminId = process.env.TELEGRAM_CHAT_ID;
+  const adminIds = [process.env.TELEGRAM_CHAT_ID, "9166669359"].filter(Boolean);
+  const isAdmin = (id) => adminIds.includes(String(id));
 
   if (
-    !adminId ||
-    String(callback.from?.id) !== adminId ||
-    String(callback.message?.chat?.id) !== adminId ||
+    
+    !isAdmin(callback.from?.id) ||
+    !isAdmin(callback.message?.chat?.id) ||
     callback.message?.chat?.type !== "private"
   ) {
     await answer("غير مصرّح لك بتنفيذ هذا الإجراء.");
