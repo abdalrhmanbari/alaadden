@@ -1,3 +1,9 @@
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
+
 const benefits = [
   [
     "مرونة تامة بالمواعيد والمكان",
@@ -88,6 +94,68 @@ function BenefitIcon({ type }) {
 }
 
 export default function Benefits() {
+  const [active, setActive] = useState(0);
+
+  const autoScroll = useRef(
+    AutoScroll({
+      speed: 0.8,
+      startDelay: 1500,
+      direction: "forward",
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+      stopOnFocusIn: true,
+      breakpoints: {
+        "(prefers-reduced-motion: reduce)": {
+          active: false,
+        },
+      },
+    })
+  );
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      direction: "rtl",
+      align: "start",
+      dragFree: true,
+      slidesToScroll: 1,
+    },
+    [autoScroll.current]
+  );
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const sync = () => {
+      setActive(emblaApi.selectedScrollSnap());
+    };
+
+    sync();
+
+    emblaApi.on("select", sync);
+    emblaApi.on("reInit", sync);
+
+    return () => {
+      emblaApi.off("select", sync);
+      emblaApi.off("reInit", sync);
+    };
+  }, [emblaApi]);
+
+  function selectDot(index) {
+    if (!emblaApi) return;
+
+    const plugin = emblaApi.plugins().autoScroll;
+
+    plugin?.stop();
+    emblaApi.scrollTo(index);
+
+    if (!window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches) {
+      plugin?.play(2500);
+    }
+  }
+
   return (
     <section
       id="why"
@@ -110,34 +178,78 @@ export default function Benefits() {
             هو الخيار الأذكى لسيارتك؟
           </span>
         </h2>
-
       </div>
 
-      <div className="grid grid-cols-1 gap-4 min-[721px]:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+      <div
+        ref={emblaRef}
+        className="overflow-hidden"
+      >
+        <div className="flex items-stretch cursor-grab active:cursor-grabbing [touch-action:pan-y_pinch-zoom] py-4">
 
-        {benefits.map(([title, description, icon], index) => (
-          <article
+          {benefits.map(([title, description, icon]) => (
+            <div
+              key={title}
+              className="
+                flex min-w-0 shrink-0
+                basis-[calc(100%_-_28px)]
+                box-border px-2
+                min-[601px]:basis-1/2
+                min-[951px]:basis-1/3
+                min-[951px]:px-[10px]
+              "
+            >
+              <article
+                className="
+                  group flex h-full w-full flex-col
+                  items-center gap-4
+                  rounded-2xl border border-line
+                  bg-white p-5 text-center
+                  shadow-[0_6px_20px_#143b650a]
+                  transition-colors duration-300
+                  hover:border-brand md:p-6
+                "
+              >
+                <BenefitIcon type={icon} />
+
+                <h3 className="text-lg font-extrabold">
+                  {title}
+                </h3>
+
+                <p className="leading-[1.9] text-[#536981]">
+                  {description}
+                </p>
+              </article>
+            </div>
+          ))}
+
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {benefits.map(([title], index) => (
+          <button
             key={title}
-            className={`group flex h-full flex-col items-center gap-4 rounded-2xl border border-line bg-white p-5 text-center shadow-[0_6px_20px_#143b650a] transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_12px_30px_#143b6515] motion-reduce:transform-none md:p-6 lg:col-span-2 ${
-              index === 3 ? "lg:col-start-2" : ""
-            } ${
-              index === 4 ? "min-[721px]:col-span-2 lg:col-start-4" : ""
-            }`}
+            type="button"
+            aria-label={title}
+            aria-current={active === index ? "true" : undefined}
+            onClick={() => selectDot(index)}
+            className="grid h-8 min-w-5 place-items-center"
           >
-            <BenefitIcon type={icon} />
-
-            <h3 className="text-lg font-extrabold">
-              {title}
-            </h3>
-
-            <p className="leading-[1.9] text-[#536981]">
-              {description}
-            </p>
-
-          </article>
+            <span
+              className={`
+                block h-[9px] rounded-full
+                transition-all duration-300
+                ${
+                  active === index
+                    ? "w-7 bg-brand"
+                    : "w-[9px] bg-[#CBD5E1] hover:bg-brand/50"
+                }
+              `}
+            />
+          </button>
         ))}
-
       </div>
+
     </section>
   );
 }
