@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
@@ -11,8 +11,8 @@ import { packages as originalPackages } from "../app/packages";
 
 const CatalogContext = createContext(null);
 
-export function CatalogProvider({ children }) {
-  const [catalog, setCatalog] = useState(null);
+export function CatalogProvider({ children, initialCatalog = null }) {
+  const [catalog, setCatalog] = useState(initialCatalog);
 
   useEffect(() => {
     let active = true;

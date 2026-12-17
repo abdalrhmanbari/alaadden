@@ -1,3 +1,6 @@
+﻿import { createClient } from "@supabase/supabase-js";
+import { packages as originalPackages } from "./packages";
+
 import {
   Header,
   Hero,
@@ -15,9 +18,72 @@ import { CatalogProvider, CatalogGate } from "../components/CatalogContext";
 import WashTypes from "../components/WashTypes";
 import { BookingProvider } from "../components/BookingContext";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+async function getInitialCatalog() {
+  try {
+    const db = createClient(
+      process.env.SUPABASE_URL,
+      process.env.SUPABASE_SECRET_KEY,
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      }
+    );
+
+    const [prices, settings] = await Promise.all([
+      db.from("package_prices")
+        .select("package_id,price"),
+
+      db.from("site_settings")
+        .select("booking_enabled,vacation_mode,opening_time,closing_time")
+        .eq("id", 1)
+        .single(),
+    ]);
+
+    if (prices.error || settings.error || !settings.data) {
+      return null;
+    }
+
+    const priceMap = new Map(
+      prices.data.map((p) => [
+        p.package_id,
+        Number(p.price),
+      ])
+    );
+
+    const packages = originalPackages.map((plan) => {
+      const price = priceMap.get(plan.id);
+
+      if (!Number.isFinite(price) || price <= 0) {
+        throw new Error("Invalid price");
+      }
+
+      return {
+        ...plan,
+        price,
+        old: price === plan.price ? plan.old : undefined,
+      };
+    });
+
+    return {
+      packages,
+      settings: settings.data,
+      error: false,
+    };
+
+  } catch {
+    return null;
+  }
+}
+
+export default async function Home() {
+  const initialCatalog = await getInitialCatalog();
   return (
-    <CatalogProvider>
+    <CatalogProvider initialCatalog={initialCatalog}>
     <BookingProvider>
       <Header />
       <main id="home">
@@ -99,4 +165,5 @@ export default function Home() {
     </CatalogProvider>
   );
 }
+
 
