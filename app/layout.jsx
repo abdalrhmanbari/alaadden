@@ -1,4 +1,4 @@
-import "@fontsource/tajawal/400.css";
+﻿import "@fontsource/tajawal/400.css";
 import "@fontsource/tajawal/700.css";
 import "@fontsource/tajawal/800.css";
 import "./style.css";
@@ -6,10 +6,10 @@ import "./style.css";
 export const metadata = {
   metadataBase: new URL("https://alaaaldden.netlify.app"),
 
-  title: "غسيل سيارات متنقل في دمشق وريفها | علاء الدين Car Wash",
+  title: "مغسل سيارات متنقل في دمشق وريفها | علاء الدين",
 
   description:
-    "احجز غسيل سيارتك في دمشق وريف دمشق مع علاء الدين. غسيل سيارات متنقل بالبخار والمياه والفوم، تنظيف داخلي وتلميع خارجي لباب بيتك.",
+    "مغسل سيارات متنقل في دمشق وريف دمشق. غسيل سيارات عند المنزل بالبخار والماء والفوم، تنظيف فرش السيارات وتلميع داخلي وخارجي مع علاء الدين. احجز موعدك أونلاين.",
 
   applicationName: "Aladdin Car Wash",
 
@@ -34,7 +34,7 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "علاء الدين | غسيل سيارات متنقل في دمشق",
+    title: "مغسل سيارات متنقل في دمشق | علاء الدين",
     description:
       "خدمات غسيل السيارات بالبخار والماء والرغوة في دمشق وريفها، أينما كنت وفي الوقت المناسب لك.",
     url: "/",
@@ -53,7 +53,7 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "علاء الدين | غسيل سيارات متنقل في دمشق",
+    title: "مغسل سيارات متنقل في دمشق | علاء الدين",
     description:
       "غسيل وتنظيف وتلميع السيارات في دمشق وريف دمشق.",
     images: ["/img/photo_2026-12-16_20-05-47.jpg"],
@@ -67,3 +67,4 @@ export default function Layout({ children }) {
     </html>
   );
 }
+
