@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -13,7 +13,14 @@ export default function PackageCard({
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
 
-  const image = `/img/${plan.image || plan.id}.webp`;
+  const packageImages = {
+    "full-detail": "/img/packege/package_1.jpeg",
+    "complete": "/img/packege/package_2.jpeg",
+    "interior": "/img/packege/package_3.jpeg",
+    "exterior": "/img/packege/package_4.jpeg",
+  };
+
+  const image = packageImages[plan.id] || `/img/${plan.image || plan.id}.webp`;
   const isPopular = Boolean(plan.isPopular);
 
   // Detect desktop screen
@@ -392,4 +399,5 @@ export default function PackageCard({
     </>
   );
 }
+
 

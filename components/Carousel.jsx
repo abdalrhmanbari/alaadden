@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import {
@@ -84,6 +84,34 @@ export default function Carousel({
   const itemCount = items.length;
 
   const isPackages = variant === "packages";
+
+  const [desktopLoop, setDesktopLoop] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(1);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 951px)");
+
+    const update = () => {
+      setDesktopLoop(isPackages && itemCount >= 3 && media.matches);
+    };
+
+    update();
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
+  }, [isPackages, itemCount]);
+
+  const visibleItems = desktopLoop
+    ? [-1, 0, 1].map((offset) =>
+        items[(activeIndex + offset + itemCount) % itemCount]
+      )
+    : items;
+
+  function rotatePackage(offset) {
+    setActiveIndex((current) =>
+      (current + offset + itemCount) % itemCount
+    );
+  }
   const isReviews = variant === "reviews";
   const hasArrows = isPackages || isReviews;
   const isLoop = hasArrows;
@@ -193,10 +221,14 @@ export default function Carousel({
       observer.disconnect();
       element.removeEventListener("scroll", syncPosition);
     };
-  }, [itemCount, variant, isPackages]);
+  }, [itemCount, variant, isPackages, desktopLoop]);
 
   // Infinite navigation for both sections
   function go(index) {
+    if (desktopLoop) {
+      setActiveIndex((index + itemCount) % itemCount);
+      return;
+    }
     const element = track.current;
 
     if (!element) return;
@@ -254,6 +286,9 @@ export default function Carousel({
 
     dragData.current = {
       startX: event.clientX,
+      clickedIndex: Array.from(element.children).findIndex(
+        (child) => child.contains(event.target)
+      ),
       startOffset,
       moved: false,
     };
@@ -279,6 +314,8 @@ export default function Carousel({
     event.preventDefault();
     setIsDragging(true);
 
+    if (desktopLoop) return;
+
     const max = Math.max(
       0,
       element.scrollWidth - element.clientWidth
@@ -303,7 +340,20 @@ export default function Carousel({
 
     if (!drag || !element) return;
 
-    if (drag.moved) {
+    if (desktopLoop) {
+      if (drag.moved) {
+        suppressClickUntil.current = Date.now() + 350;
+
+        const distance = event.clientX - drag.startX;
+        const { rtl } = scrollData.current;
+
+        if (Math.abs(distance) >= 30) {
+          rotatePackage((rtl ? distance : -distance) > 0 ? 1 : -1);
+        }
+      } else if (drag.clickedIndex >= 0) {
+        rotatePackage(drag.clickedIndex - 1);
+      }
+    } else if (drag.moved) {
       suppressClickUntil.current = Date.now() + 350;
 
       const { points, rtl } = scrollData.current;
@@ -424,7 +474,7 @@ export default function Carousel({
             }
           `}
         >
-          {items.map((item, index) => (
+          {visibleItems.map((item, index) => (
             <div
               key={item.key ?? index}
               className={`
@@ -448,7 +498,7 @@ export default function Carousel({
             >
               {isPackages
                 ? cloneElement(item, {
-                    isCentered: centeredIndex === index,
+                    isCentered: desktopLoop ? index === 1 : centeredIndex === index,
                   })
                 : item}
             </div>
@@ -465,15 +515,15 @@ export default function Carousel({
           {/* Right Arrow */}
           <CarouselArrow
             label={isReviews ? "الرأي السابق" : "الخدمة السابقة"}
-            onClick={() => go(position.current - 1)}
+            onClick={() => go((desktopLoop ? activeIndex : position.current) - 1)}
           >
             →
           </CarouselArrow>
 
           {/* Center Dots */}
           <CarouselDots
-            count={position.last + 1}
-            current={position.current}
+            count={desktopLoop ? itemCount : position.last + 1}
+            current={desktopLoop ? activeIndex : position.current}
             onChange={go}
             label={
               isReviews
@@ -485,7 +535,7 @@ export default function Carousel({
           {/* Left Arrow */}
           <CarouselArrow
             label={isReviews ? "الرأي التالي" : "الخدمة التالية"}
-            onClick={() => go(position.current + 1)}
+            onClick={() => go((desktopLoop ? activeIndex : position.current) + 1)}
           >
             ←
           </CarouselArrow>
@@ -495,8 +545,8 @@ export default function Carousel({
       {/* Default carousel dots */}
       {!hasArrows && (
         <CarouselDots
-          count={position.last + 1}
-          current={position.current}
+          count={desktopLoop ? itemCount : position.last + 1}
+          current={desktopLoop ? activeIndex : position.current}
           onChange={go}
           label="مواضع السلايدر"
         />
@@ -504,3 +554,4 @@ export default function Carousel({
     </div>
   );
 }
+
