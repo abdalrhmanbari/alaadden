@@ -165,7 +165,7 @@ export default function Carousel({
         <div
           className={`
             flex min-w-0
-            gap-3 min-[601px]:gap-[18px]
+            
             pt-[18px] pb-3
             [touch-action:pan-y_pinch-zoom]
             ${
@@ -187,18 +187,18 @@ export default function Carousel({
                 selectCard(event, index)
               }
               className={`
-                flex min-w-0 shrink-0
-                basis-[calc(100%_-_32px)]
+                flex min-w-0 shrink-0 box-border px-[6px] min-[601px]:px-[9px]
+                basis-[calc(100%_-_20px)]
                 [&>*]:w-full
-                min-[601px]:basis-[calc((100%_-_18px)/2)]
+                min-[601px]:basis-1/2
                 ${
                   isPackages
-                    ? "min-[951px]:basis-[calc((100%_-_36px)/3)]"
+                    ? "min-[951px]:basis-1/3"
                     : ""
                 }
                 ${
                   isReviews
-                    ? "min-[1024px]:basis-[calc((100%_-_54px)/4)]"
+                    ? "min-[1024px]:basis-1/4"
                     : ""
                 }
               `}
@@ -249,4 +249,5 @@ export default function Carousel({
     </div>
   );
 }
+
 
