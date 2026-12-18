@@ -37,7 +37,7 @@ const reviews = [
     id: 6,
     car: "KIA",
     text: "فرق واضح بنظافة داخلية بحالة الوكالة وأكثر",
-    image: "/img/reviews/review_6.webp",
+    image: "/img/reviews/reviews_6.jpg",
   },
   {
     id: 7,
