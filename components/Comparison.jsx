@@ -11,14 +11,14 @@ export default function Comparison({ before, after }) {
         قبل وبعد
       </h2>
       <div
-        className="relative h-[clamp(150px,22vw,280px)] overflow-hidden rounded-[18px] bg-slate-800 focus-within:outline-3 focus-within:outline-brand"
+        className="relative aspect-[2.2/1] w-full overflow-hidden rounded-[18px] bg-slate-800 focus-within:outline-3 focus-within:outline-brand"
         dir="ltr"
       >
-        <img className="absolute inset-0 size-full object-cover" src={after} alt="المقعد بعد التنظيف" />
+        <img className="absolute inset-0 size-full object-cover" src={after} alt="السيارة بعد التنظيف" />
         <img
           className="absolute inset-0 size-full object-cover"
           src={before}
-          alt="المقعد قبل التنظيف"
+          alt="السيارة قبل التنظيف"
           style={{ clipPath: `inset(0 0 0 ${split}%)` }}
         />
         <span
@@ -36,7 +36,7 @@ export default function Comparison({ before, after }) {
         </b>
         <input
           className="absolute inset-0 size-full cursor-ew-resize opacity-0"
-          aria-label="مقارنة المقعد قبل وبعد التنظيف"
+          aria-label="مقارنة السيارة قبل وبعد التنظيف"
           type="range"
           min="0"
           max="100"

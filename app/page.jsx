@@ -1,4 +1,4 @@
-﻿import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
 import { packages as originalPackages } from "./packages";
 
 import {
@@ -154,7 +154,7 @@ export default async function Home() {
           <CatalogGate><PackageSection /></CatalogGate>
           <LocationService />
           <Benefits />
-          <Comparison before="/img/before.webp" after="/img/after.webp" />
+          <Comparison before="/img/befor-after/before.jpg" after="/img/befor-after/after.jpg" />
           <Reviews />
           <CatalogGate booking><BookingWizard /></CatalogGate>
         </div>

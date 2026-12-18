@@ -2,21 +2,21 @@ const washTypes = [
   {
       title: "الغسيل الداخلي الخارجي ( vip )",
     description: "غسيل VIP متكامل بالبخار يشمل الكراسي والمحرك والداخل والخارج، مع تنظيف وتعقيم وتلميع لكل التفاصيل، تكيس داخلي كامل ، لتعود سيارتك كأنها جديدة تماماً. ",
-    image: "/img/service_1.jpeg",
+    image: "/img/wash-types/service_1.jpeg",
     width: 640,
     height: 480,
   },
   {
     title: "الغسيل الداخلي الخارجي",
     description: "غسيل داخلي وخارجي شامل، مع تعقيم المقصورة بالبخار وتنظيف وتلميع التفاصيل، لنظافة وانتعاش يليق بسيارتك.",
-    image: "/img/service_2.jpeg",
+    image: "/img/wash-types/service_2.jpeg",
     width: 1024,
     height: 936,
   },
   {
     title: "الغسيل الداخلي",
     description: "تنظيف داخلي شامل مع تعقيم بالبخار، تنظيف وتلميع كامل تفاصيل المقصورة وتعطيرها برائحة منعشة تدوم.",
-    image: "/img/wash-types/wash-full-service.webp",
+    image: "/img/wash-types/service_3.jpg",
     width: 900,
     height: 400,
     fit: "contain",
@@ -24,7 +24,7 @@ const washTypes = [
   {
     title: "الغسيل الخارجي",
     description: "غسيل خارجي شامل مع تنظيف وتلميع الهيكل والدواليب والشبابيك، وطبقة واكس فاخرة تمنح سيارتك لمعاناً براقاً وحماية للطلاء.",
-    image: "/img/wash-types/wash-deep-clean.webp",
+    image: "/img/wash-types/service_4.jpg",
     width: 2048,
     height: 868,
     fit: "contain",
