@@ -14,7 +14,7 @@ export default function LocationService() {
 
         <img
           className="h-[230px] w-full max-w-[310px] object-contain [mask-image:radial-gradient(ellipse_closest-side,#000_84%,transparent_100%)] min-[721px]:h-[300px]"
-          src="/images/car-location.webp"
+          src="/img/car-location.webp"
           alt="سيارة مع علامة تحديد الموقع"
           width={360}
           height={360}

@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
+import CarouselDots from "../ui/CarouselDots";
 
 const benefits = [
   [
@@ -30,10 +31,37 @@ const benefits = [
     "سيارتنا مجهزة بالكامل بالماء والكهرباء وأجهزة التنظيف. ما منحتاج منك أي تمديدات، بس اطلب وتمنّى والباقي علينا!",
     "truck",
   ],
+  [
+    "عناية بدون تنازلات",
+    "لا خدوش، لا إهمال، لا شغل عالسريع… عناية بكل تفصيل.",
+    "shield-check",
+  ],
+  [
+    "جودة بلا مساومة",
+    "معدات احترافية ومواد عالية الجودة، لأن سيارتك بتستاهل الأفضل.",
+    "sparkles",
+  ],
+  [
+    "اختيارات مدروسة",
+    "مو أي مواد ومو أي أجهزة… كل تفصيل مختار بعناية.",
+    "badge-check",
+  ],
+  [
+    "تقنيات تنظيف متطورة",
+    "تقنيات بخار متطورة، ومعدات متخصصة لتنظيف أدق التفاصيل.",
+    "wind",
+  ],
 ];
 
 function BenefitIcon({ type }) {
   const paths = {
+    "badge-check": (
+      <>
+        <path d="M12 2l3 3 4 .5.5 4 3 2.5-3 3-.5 4-4 .5-3 3-3-3-4-.5-.5-4-3-3 3-2.5.5-4 4-.5Z" />
+        <path d="m8 12 3 3 5-6" />
+      </>
+    ),
+
     "calendar-clock": (
       <>
         <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -225,31 +253,13 @@ export default function Benefits() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {benefits.map(([title], index) => (
-          <button
-            key={title}
-            type="button"
-            aria-label={title}
-            aria-current={active === index ? "true" : undefined}
-            onClick={() => selectDot(index)}
-            className="grid h-8 min-w-5 place-items-center"
-          >
-            <span
-              className={`
-                block h-[9px] rounded-full
-                transition-all duration-300
-                ${
-                  active === index
-                    ? "w-7 bg-brand"
-                    : "w-[9px] bg-[#CBD5E1] hover:bg-brand/50"
-                }
-              `}
-            />
-          </button>
-        ))}
-      </div>
+      <CarouselDots
+        count={benefits.length}
+        current={active}
+        onChange={selectDot}
+        label="ليش علاء الدين"
+      />
 
-    </section>
+</section>
   );
 }

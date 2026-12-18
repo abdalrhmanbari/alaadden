@@ -1,13 +1,15 @@
-﻿"use client";
+"use client";
 
 import {
   Children,
   cloneElement,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
 import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 import CarouselDots from "./ui/CarouselDots";
 
 const arrowClass =
@@ -41,11 +43,26 @@ export default function Carousel({
     ? [...items, ...items, ...items]
     : items;
 
+  function navigateReview(action) {
+    if (!emblaApi) return;
+
+    const plugin = emblaApi.plugins().autoScroll;
+
+    plugin?.stop();
+    action();
+
+    if (!window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches) {
+      plugin?.play(2500);
+    }
+  }
+
   function goToDot(index) {
     if (!emblaApi || !items.length) return;
 
     if (!isPackages) {
-      emblaApi.scrollTo(index);
+      navigateReview(() => emblaApi.scrollTo(index));
       return;
     }
 
@@ -78,6 +95,26 @@ export default function Carousel({
   const [isDragging, setIsDragging] =
     useState(false);
 
+  const plugins = useMemo(() => {
+    if (!isReviews) return [];
+
+    return [
+      AutoScroll({
+        speed: 0.8,
+        startDelay: 1500,
+        direction: "forward",
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+        stopOnFocusIn: true,
+        breakpoints: {
+          "(prefers-reduced-motion: reduce)": {
+            active: false,
+          },
+        },
+      }),
+    ];
+  }, [isReviews]);
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: isLoop,
     direction: "rtl",
@@ -85,7 +122,7 @@ export default function Carousel({
     slidesToScroll: 1,
     startIndex: isPackages ? items.length + 1 : 0,
     duration: 28,
-    dragFree: false,
+    dragFree: isReviews,
     skipSnaps: false,
     containScroll: "trimSnaps",
 
@@ -103,7 +140,7 @@ export default function Carousel({
         duration: 0,
       },
     },
-  });
+  }, plugins);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -217,12 +254,12 @@ export default function Carousel({
         dir="rtl"
         className="mt-5 flex items-center justify-center gap-4"
       >
-        {isLoop && (
+        {isLoop && !isReviews && (
           <CarouselArrow
             label={isReviews
               ? "الرأي السابق"
               : "الخدمة السابقة"}
-            onClick={() => emblaApi?.scrollPrev()}
+            onClick={() => navigateReview(() => emblaApi?.scrollPrev())}
           >
             {"\u2192"}
           </CarouselArrow>
@@ -235,12 +272,12 @@ export default function Carousel({
           label={label}
         />
 
-        {isLoop && (
+        {isLoop && !isReviews && (
           <CarouselArrow
             label={isReviews
               ? "الرأي التالي"
               : "الخدمة التالية"}
-            onClick={() => emblaApi?.scrollNext()}
+            onClick={() => navigateReview(() => emblaApi?.scrollNext())}
           >
             {"\u2190"}
           </CarouselArrow>

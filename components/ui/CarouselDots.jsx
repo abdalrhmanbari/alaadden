@@ -1,4 +1,3 @@
-
 export default function CarouselDots({
   count,
   current,
@@ -7,6 +6,12 @@ export default function CarouselDots({
 }) {
   if (count <= 1) return null;
 
+  const dotCount = Math.min(3, count);
+
+  const activeDot = Math.floor(
+    current * dotCount / count
+  );
+
   return (
     <div
       className="mt-2 flex items-center justify-center gap-0"
@@ -14,28 +19,32 @@ export default function CarouselDots({
       aria-label={label}
       dir="rtl"
     >
-      {Array.from({ length: count }, (_, index) => {
-        const active = current === index;
+      {Array.from({ length: dotCount }, (_, index) => {
+        const active = activeDot === index;
+
+        const target = Math.ceil(
+          index * count / dotCount
+        );
 
         return (
           <button
             key={index}
             type="button"
             className="
-              grid size-7 shrink-0
+              grid h-8 min-w-5 shrink-0
               place-items-center
               rounded-full border-0 bg-transparent
-              min-[721px]:size-9
+              px-1
             "
-            aria-label={`انتقل إلى الموضع ${index + 1}`}
+            aria-label={`انتقل إلى المجموعة ${index + 1}`}
             aria-current={active ? "true" : undefined}
-            onClick={() => onChange(index)}
+            onClick={() => onChange(target)}
           >
             <span
-              className={`size-2 rounded-full transition-all duration-200 ${
+              className={`block h-[9px] rounded-full transition-all duration-300 ${
                 active
-                  ? "scale-125 bg-brand"
-                  : "bg-carousel-dot hover:bg-brand/60"
+                  ? "w-7 bg-brand"
+                  : "w-[9px] bg-[#CBD5E1] hover:bg-brand/50"
               }`}
               aria-hidden="true"
             />
