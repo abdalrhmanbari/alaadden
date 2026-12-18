@@ -23,7 +23,7 @@ const reviews = [
   },
   {
     id: 4,
-    car: "TOYOTA",
+    car: "MERCEDES",
     text: "الحجز كان سهل، والفريق وصل لعند البيت.",
     image: "/img/reviews/review_4.jpg",
   },
@@ -36,7 +36,7 @@ const reviews = [
   {
     id: 6,
     car: "KIA",
-    text: "فرق واضح بنظافة الجنوط والعجلات.",
+    text: "فرق واضح بنظافة داخلية بحالة الوكالة وأكثر",
     image: "/img/reviews/review_6.webp",
   },
   {
