@@ -74,7 +74,7 @@ function ReviewCard({ review }) {
         {review.text}
       </p>
 
-      <footer className="mt-[6px] border-t border-white/20 pt-3 text-xs text-[#c5e1ff]">
+      <footer className="mt-[6px]  text-xs text-[#c5e1ff]">
         <span dir="auto" className="block text-sm font-bold text-[#8acaff]">{review.car}</span>
       </footer>
     </blockquote>
