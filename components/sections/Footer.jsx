@@ -1,4 +1,4 @@
-import Button from "../ui/Button";
+﻿import Button from "../ui/Button";
 
 import WhatsAppLink from "../WhatsAppLink";
 
@@ -222,6 +222,39 @@ export default function Footer() {
         </div>
 
       </div>
-    </footer>
+    <div className="flex items-center justify-center gap-4 py-6" dir="ltr">
+
+    <a
+        href="https://www.facebook.com/share/1KmH9Eogkw/?mibextid=wwXIfr"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white transition-transform duration-300 hover:scale-110"
+    >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 8h3V4h-3c-3.5 0-5 2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.7.3-1 1-1z"/>
+        </svg>
+    </a>
+
+    <a
+        href="https://www.instagram.com/alaaeddin.carwash/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        className="flex h-12 w-12 items-center justify-center rounded-full text-white transition-transform duration-300 hover:scale-110"
+        style={{
+            background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%)"
+        }}
+    >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+    </a>
+
+</div>
+</footer>
   );
 }
+
