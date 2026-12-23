@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   createContext,
@@ -35,6 +35,7 @@ export function CatalogProvider({ children, initialCatalog = null }) {
           throw new Error("Catalog unavailable");
         }
 
+        const pricesOld = new Map(data.prices.map(p => [p.package_id, p.old_price]));
         const prices = new Map(
           data.prices.map((p) => [
             p.package_id,
@@ -52,7 +53,7 @@ export function CatalogProvider({ children, initialCatalog = null }) {
           return {
             ...plan,
             price,
-            old: price === plan.price ? plan.old : undefined,
+            old: (() => { const old = Number(pricesOld.get(plan.id)); return Number.isFinite(old) && old > price ? old : undefined; })(),
           };
         });
 

@@ -36,7 +36,7 @@ async function getInitialCatalog() {
 
     const [prices, settings] = await Promise.all([
       db.from("package_prices")
-        .select("package_id,price"),
+        .select("package_id,price,old_price"),
 
       db.from("site_settings")
         .select("booking_enabled,vacation_mode,opening_time,closing_time")
@@ -48,6 +48,7 @@ async function getInitialCatalog() {
       return null;
     }
 
+    const pricesOld = new Map(prices.data.map(p => [p.package_id, p.old_price]));
     const priceMap = new Map(
       prices.data.map((p) => [
         p.package_id,
@@ -65,7 +66,7 @@ async function getInitialCatalog() {
       return {
         ...plan,
         price,
-        old: price === plan.price ? plan.old : undefined,
+        old: (() => { const old = Number(pricesOld.get(plan.id)); return Number.isFinite(old) && old > price ? old : undefined; })(),
       };
     });
 

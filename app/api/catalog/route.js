@@ -17,7 +17,7 @@ export async function GET() {
     );
 
     const [prices, settings] = await Promise.all([
-      db.from("package_prices").select("package_id,price"),
+      db.from("package_prices").select("package_id,price,old_price"),
       db.from("site_settings")
         .select("booking_enabled,vacation_mode,opening_time,closing_time")
         .eq("id", 1)
