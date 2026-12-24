@@ -47,39 +47,44 @@ const reviews = [
   },
 ];
 
+
 function ReviewCard({ review }) {
   return (
     <blockquote
       dir="rtl"
-      className="group relative isolate flex min-h-[300px] h-full flex-col justify-end overflow-hidden rounded-[22px] border border-line bg-ink p-6 text-white"
+      className="group flex h-full min-h-[300px] flex-col overflow-hidden rounded-[22px] border border-line bg-white text-white"
     >
-      <img
-        className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none"
-        src={review.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-      />
+      {/* Image */}
+      <div className="flex min-h-[200px] max-h-[200px] w-full items-center justify-center overflow-hidden bg-white">
+        <img
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
+          src={review.image}
+          alt={`تقييم سيارة ${review.car}`}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </div>
 
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(20,105,185,0.12) 0%, rgba(12,65,120,0.45) 40%, rgba(5,35,75,0.96) 100%)",
-        }}
-      />
+      {/* Text */}
+      <div className="flex flex-1 flex-col justify-center py-2 px-4">
+        <p className="text-[14px] font-bold leading-[1.9] text-[#536981]">
+          {review.text}
+        </p>
 
-      <p className="text-[14px] font-bold leading-[1.9] text-white">
-        {review.text}
-      </p>
-
-      <footer className="mt-[3px]  text-xs text-[#c5e1ff]">
-        <span dir="auto" className="block text-sm font-bold text-[#8acaff]">{review.car}</span>
-      </footer>
+        <footer className="mt-3 text-xs text-[#c5e1ff]">
+          <span
+            dir="auto"
+            className="block text-sm font-bold text-brand"
+          >
+            {review.car}
+          </span>
+        </footer>
+      </div>
     </blockquote>
   );
 }
+
 
 export default function Reviews() {
   return (
