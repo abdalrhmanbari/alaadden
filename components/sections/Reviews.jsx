@@ -104,11 +104,6 @@ export default function Reviews() {
         >
           آراء <em>الزبائن</em>
         </h2>
-
-        <p className="text-sm text-[#647b93]">
-          نماذج توضيحية لحين إضافة تقييمات الزبائن الفعلية.
-        </p>
-
       </div>
 
       <Carousel
