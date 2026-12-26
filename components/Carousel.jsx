@@ -39,9 +39,9 @@ export default function Carousel({
   const isReviews = variant === "reviews";
   const isLoop = isPackages || isReviews;
 
-  const slides = isPackages
-    ? [...items, ...items, ...items]
-    : items;
+  // Keep each package in the server-rendered HTML only once.
+  // Embla provides the visual loop without duplicating indexed content.
+  const slides = items;
 
   function navigateReview(action) {
     if (!emblaApi) return;
@@ -66,24 +66,7 @@ export default function Carousel({
       return;
     }
 
-    const current = emblaApi.selectedScrollSnap();
-
-    const targets = [
-      index,
-      index + items.length,
-      index + items.length * 2,
-    ];
-
-    const total = slides.length;
-
-    const distance = (target) => {
-      const d = Math.abs(target - current);
-      return Math.min(d, total - d);
-    };
-
-    targets.sort((a, b) => distance(a) - distance(b));
-
-    emblaApi.scrollTo(targets[0]);
+    emblaApi.scrollTo(index);
   }
 
   const [selectedIndex, setSelectedIndex] =
@@ -120,7 +103,7 @@ export default function Carousel({
     direction: "rtl",
     align: "start",
     slidesToScroll: 1,
-    startIndex: isPackages ? items.length + 1 : 0,
+    startIndex: isPackages ? 1 : 0,
     duration: 28,
     dragFree: isReviews,
     skipSnaps: false,
